@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Quran Learning 6.0 | Dekati al-Quran</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+:root{--green:#124b38;--accent:#124b38;--dark:#0c3328;--gold:#d4b16c;--bg:#f5f7f3;--card:#fff;--text:#20352c;--muted:#829087;--line:#e7ece7;--soft:#e8eee9;--note-bg:#f0e8d7;--note-text:#654f28;--page-bg:#f8f2e4;--page-border:#d8c79f;--page-inner:#dfd0ac;--page-ink:#132f24;--page-mark:#987333;--head-bg:#124b38;--head-text:#f6e8c6;--tr-bg:#fffdf7;--tr-line:#e6dcc5;--tr-text:#58665d;--arfs:26px;--trfs:14px}
+body[data-theme=light]{--page-bg:#ffffff;--page-border:#d5ddd7;--page-inner:#e6ece8;--tr-bg:#fafcfa;--tr-line:#e1e8e3}
+body[data-theme=dark]{--bg:#0f1915;--card:#16231e;--text:#dce8e1;--dark:#eaf3ee;--accent:#8fd5b6;--green:#1d6a4f;--muted:#8da396;--line:#243630;--soft:#21332c;--note-bg:#2b2616;--note-text:#e5cf97;--page-bg:#1a2722;--page-border:#34493f;--page-inner:#2a3c34;--page-ink:#ecf3ee;--page-mark:#d4b16c;--head-bg:#0c2a20;--head-text:#e8d5a3;--tr-bg:#1f2f28;--tr-line:#2c4036;--tr-text:#b9cbc1;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+.app{max-width:480px;min-height:100vh;margin:auto;background:var(--bg);padding-bottom:90px}
+body.has-player .app{padding-bottom:160px}
+header{background:var(--card);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:14px;background:var(--green);color:var(--gold);display:grid;place-items:center;font-size:25px}
+.brand h1{font-size:17px;margin:0;color:var(--accent)}
+.brand small{font-size:9px;letter-spacing:1.3px;color:var(--muted)}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:800}
+main{padding:20px}
+.page{display:none}
+.page.active{display:block}
+h2{font-size:22px;color:var(--dark);margin:0 0 8px}
+.sub{font-size:13px;color:var(--muted);line-height:1.6}
+.hero{background:linear-gradient(135deg,#124b38,#0c3328);color:white;border-radius:23px;padding:24px 20px;margin:18px 0}
+.hero .arabic{font-family:'Amiri Quran','Amiri',serif;font-size:35px;text-align:center;color:#f2dba9;margin:5px 0 12px}
+.hero p{text-align:center;font-size:12px;color:#d8e5dc}
+.primary{border:0;background:var(--gold);color:#0c3328;padding:12px 17px;border-radius:12px;font-weight:800;cursor:pointer}
+.hero button{display:block;margin:15px auto 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0}
+.card h3{font-size:15px;margin:0 0 8px;color:var(--dark)}
+.progress-track{height:9px;background:var(--soft);border-radius:20px;overflow:hidden;margin:12px 0 7px}
+.progress-fill{height:100%;width:0;background:var(--green);border-radius:20px}
+.module-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:15px}
+.module{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px 13px;text-align:left;cursor:pointer;min-height:112px;color:var(--dark);font-family:inherit}
+.module .emoji{font-size:25px}
+.module strong{display:block;font-size:13px;margin-top:10px}
+.module small{font-size:10px;color:var(--muted)}
+.motivation{background:var(--note-bg);border-radius:17px;padding:17px;color:var(--note-text);font-size:13px;line-height:1.7;margin-top:17px}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px 13px;z-index:10}
+.nav-btn{border:0;background:none;color:var(--muted);font:600 10px 'DM Sans';display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.nav-btn span{font-size:20px}
+.nav-btn.active{color:var(--accent)}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--card);font:14px 'DM Sans';margin:8px 0;color:var(--text)}
+textarea{resize:vertical}
+.surah-item{display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:9px 0;cursor:pointer}
+.surah-item strong{font-size:13px}
+.surah-item small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.surah-ar{font-family:'Amiri Quran','Amiri',serif;font-size:24px;color:var(--accent)}
+.back,.secondary{border:0;background:var(--soft);color:var(--accent);border-radius:10px;padding:10px 13px;cursor:pointer;font-weight:700;font-family:inherit}
+.action{background:var(--green);color:white;border:0;padding:11px 15px;border-radius:11px;cursor:pointer;font-weight:700;margin:5px 4px 5px 0;font-family:inherit}
+.notice{padding:13px;background:var(--note-bg);border-radius:12px;color:var(--note-text);font-size:12px;line-height:1.7;margin:12px 0}
+.list-row{padding:14px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.6}
+.empty{color:var(--muted);font-size:13px;padding:20px;text-align:center}
+.seg{display:flex;background:var(--soft);padding:4px;border-radius:12px;gap:4px;margin:12px 0}
+.seg button{flex:1;border:0;background:none;padding:9px 6px;border-radius:9px;font:700 12px 'DM Sans';color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--card);color:var(--accent);box-shadow:0 1px 4px #0002}
+.juz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.juz-btn{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 6px;font:700 13px 'DM Sans';color:var(--dark);cursor:pointer}
+.reader-toolbar{display:flex;gap:8px;margin:12px 0}
+.reader-toolbar button{flex:1}
+.reader-toolbar .selected{background:var(--green);color:white}
+.reader-topline{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--head-bg);color:var(--head-text);border-radius:12px 12px 0 0;padding:11px 14px;font-size:11px;font-weight:700;letter-spacing:.2px;margin-top:12px}
+.reader-topline span:last-child{white-space:nowrap}
+.reader-page{position:relative;background:var(--page-bg);border:1px solid var(--page-border);border-radius:0 0 6px 6px;padding:14px 10px 12px;box-shadow:0 5px 18px #173e3018;touch-action:pan-y;overflow:hidden}
+.reader-page:before{content:"";position:absolute;inset:5px;border:1px solid var(--page-inner);pointer-events:none}
+.mushaf-lines{position:relative;z-index:1;display:flex;flex-direction:column;--mfs:20px;min-height:560px;font-family:'Amiri Quran','Amiri',serif;color:var(--page-ink);direction:rtl}
+.mrow{flex:1 1 0;min-height:2.15em;display:flex;align-items:center;justify-content:space-between;white-space:nowrap;font-size:var(--mfs);line-height:1.9}
+.mrow.short{justify-content:center;gap:.3em}
+.mrow.head,.mrow.bism{justify-content:center}
+.mrow.bism{font-size:calc(var(--mfs)*1.05)}
+.mhead{border:1.5px solid var(--page-mark);border-radius:8px;padding:0 1.6em;font-size:.95em;line-height:1.7;background:rgba(152,115,51,.09)}
+.flowmode .mrow{flex:none}
+.flowp{font-size:var(--mfs);line-height:2.2;text-align:justify;text-align-last:center;direction:rtl;margin:4px 0}
+.w{padding:0 .12em;border-radius:.3em;cursor:pointer;flex:0 0 auto;transition:background .15s}
+.w.sel{background:rgba(18,75,56,.16)}
+.w.hl-y{background:rgba(255,214,10,.38)}
+.w.hl-g{background:rgba(76,201,120,.32)}
+.w.hl-b{background:rgba(70,150,255,.30)}
+.w.hl-p{background:rgba(255,105,180,.28)}
+.w.playing{background:rgba(242,168,40,.55)}
+body.dim .reader-page.is-playing .w:not(.playing){opacity:.35}
+.aend{display:inline-flex;align-items:center;justify-content:center;font-size:.6em;min-width:1.9em;height:1.9em;border:1.5px solid var(--page-mark);border-radius:50%;color:var(--page-mark);margin:0 .15em;padding:0 .1em;font-family:'Amiri',serif;line-height:1}
+.aend.done{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.aend.bm{box-shadow:0 0 0 2px var(--gold)}
+.aend.nt{border-style:dashed}
+.w.flash{animation:flash 1.8s ease}
+@keyframes flash{0%,60%{background:rgba(242,168,40,.7)}100%{background:transparent}}
+.reader-bottomline{position:relative;z-index:1;display:flex;justify-content:center;margin-top:8px;color:var(--page-mark);font-size:12px;font-weight:700}
+.reader-bottomline span{border:1px solid var(--page-inner);border-radius:20px;padding:3px 18px}
+.tr-list{margin-top:12px}
+.tr-item{background:var(--tr-bg);border:1px solid var(--tr-line);border-radius:10px;padding:10px 12px;margin:7px 0;font-size:var(--trfs);line-height:1.8;color:var(--tr-text);cursor:pointer}
+.tr-item b{color:var(--accent);margin-right:6px;font-size:.85em}
+.tr-item.playing{outline:2px solid #f2a828}
+.scroll-head{text-align:center;margin:10px 0;font-family:'Amiri Quran','Amiri',serif;font-size:24px}
+.basmala{font-family:'Amiri Quran','Amiri',serif;text-align:center;font-size:28px;color:var(--accent);padding:12px 5px 18px;direction:rtl}
+.ayah-card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0;cursor:pointer}
+.ayah-card.playing{outline:2px solid #f2a828}
+.ayah-card.hl-y{background:rgba(255,214,10,.18)}
+.ayah-card.hl-g{background:rgba(76,201,120,.16)}
+.ayah-card.hl-b{background:rgba(70,150,255,.15)}
+.ayah-card.hl-p{background:rgba(255,105,180,.14)}
+.ayah-card.sel{border-color:var(--accent)}
+#readerContent.has-playing .ayah-card:not(.playing){opacity:.5}
+body:not(.dim) #readerContent.has-playing .ayah-card:not(.playing){opacity:1}
+.ayah-ar{font-family:'Amiri Quran','Amiri',serif;font-size:var(--arfs);line-height:2.1;text-align:right;color:var(--text);direction:rtl}
+.ayah-ms{font-size:var(--trfs);line-height:1.8;color:var(--tr-text);margin-top:12px}
+.reader-meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;margin:0 2px 8px}
+.reader-meta button{padding:6px 10px;font-size:12px;margin-left:4px}
+.reader-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:13px 0;direction:rtl}
+.reader-nav button{min-width:96px;direction:ltr}
+.reader-nav strong{font-size:12px;color:var(--accent);cursor:pointer;padding:8px}
+footer{text-align:center;font-size:10px;color:var(--muted);padding:20px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:none}
+.overlay.show{display:block}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,100%);width:100%;max-width:480px;max-height:84vh;overflow:auto;background:var(--card);color:var(--text);border-radius:20px 20px 0 0;padding:10px 18px 30px;z-index:31;transition:transform .22s ease}
+.sheet.show{transform:translate(-50%,0)}
+.grab{width:42px;height:4px;border-radius:4px;background:var(--line);margin:4px auto 12px}
+.sheet h3{margin:0 0 8px;font-size:16px;color:var(--dark)}
+.sh-ar{font-family:'Amiri Quran','Amiri',serif;font-size:24px;line-height:2;direction:rtl;text-align:right;color:var(--text);max-height:150px;overflow:auto}
+.sh-tr{font-size:13px;line-height:1.7;color:var(--tr-text);margin:6px 0 12px;max-height:120px;overflow:auto}
+.act-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.act{border:1px solid var(--line);background:var(--soft);color:var(--accent);border-radius:12px;padding:12px 8px;font:700 12px 'DM Sans';cursor:pointer}
+.sh-label,.lbl{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:14px 0 4px}
+.color-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dot{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.dot.on{border-color:var(--text)}
+.dot-y{background:#ffd60a}.dot-g{background:#4cc978}.dot-b{background:#4696ff}.dot-p{background:#ff69b4}
+.range-row{display:flex;gap:8px;align-items:center}
+.range-row select{flex:1}
+.range-row input{width:84px}
+.toggle{display:flex;align-items:center;gap:10px;font-size:13px;margin:12px 0}
+.toggle input{width:auto;margin:0}
+input[type=range]{padding:0}
+.player{position:fixed;left:50%;transform:translateX(-50%);bottom:63px;width:100%;max-width:480px;background:var(--head-bg);color:var(--head-text);display:none;align-items:center;gap:7px;padding:9px 12px;z-index:9;border-radius:14px 14px 0 0}
+body.has-player .player{display:flex}
+.pl-info{flex:1;min-width:0}
+.pl-info strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-info small{display:block;font-size:10px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player button{border:0;background:rgba(255,255,255,.15);color:inherit;width:34px;height:34px;border-radius:50%;font-size:14px;cursor:pointer;flex:none}
+.toast{position:fixed;left:50%;bottom:140px;transform:translateX(-50%);background:#1d2a25;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s;max-width:86%;text-align:center}
+.toast.show{opacity:1}
+.coll-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;cursor:pointer;position:relative}
+.coll-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;padding-right:26px}
+.coll-top small{color:var(--muted)}
+.coll-ar{font-family:'Amiri Quran','Amiri',serif;font-size:19px;direction:rtl;text-align:right;color:var(--text)}
+.coll-note{font-size:12px;line-height:1.7;background:var(--note-bg);color:var(--note-text);padding:8px 10px;border-radius:9px;margin-top:8px}
+.coll-del{position:absolute;top:8px;right:8px;border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer}
+.dot-mini{display:inline-block;width:12px;height:12px;border-radius:50%;margin-top:6px}
+.read-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 2px 0;font-size:12px;color:var(--muted)}
+.prog-juz{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.pj{border:1px solid var(--line);border-radius:10px;padding:8px 2px;background:linear-gradient(to top,rgba(29,106,79,.5) var(--pc),var(--card) var(--pc));color:var(--dark);font-family:inherit;cursor:pointer}
+.pj b{display:block;font-size:13px}.pj small{font-size:9px;color:var(--muted)}
+.prog-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(13px,1fr));gap:3px;margin-bottom:8px}
+.pm{aspect-ratio:1;border:0;border-radius:3px;background:var(--soft);padding:0;cursor:pointer}
+.pm.r{background:var(--green)}
+.sec-h{font-size:15px;color:var(--dark);margin:20px 0 6px}
+.tj-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.tj-row b{font-size:13px;display:block}
+.tj-row small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.tj-ar{font-family:'Amiri Quran','Amiri',serif;font-size:19px;color:var(--accent);white-space:nowrap}
+.tj-huruf{font-family:'Amiri Quran','Amiri',serif;font-size:26px;letter-spacing:6px;color:var(--accent);direction:rtl;text-align:center;margin:6px 0 10px}
+.tj-word{font-family:'Amiri Quran','Amiri',serif;font-size:32px;direction:rtl;text-align:center;color:var(--accent);margin:8px 0 4px}
+.mk-big{font-family:'Amiri Quran','Amiri',serif;font-size:76px;color:var(--accent);line-height:1.4;text-align:center}
+.mk-letters{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mk-l{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:58px;padding:6px 8px;text-align:center;cursor:pointer;font-family:inherit;color:var(--dark)}
+.mk-l b{display:block;font:26px 'Amiri Quran','Amiri',serif;line-height:1.5}
+.mk-l small{font-size:9px;color:var(--muted)}
+.haf-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.haf-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.haf-top b{font-size:14px;color:var(--dark)}
+.haf-top small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.haf-bar{height:6px;background:var(--soft);border-radius:6px;margin:10px 0;overflow:hidden}
+.haf-bar i{display:block;height:100%;background:var(--green)}
+.haf-card .coll-del{position:static;flex:none}
+.hv{padding:8px 6px;margin:8px 0;border-bottom:1px solid var(--line);border-radius:10px}
+.hv.playing{background:rgba(242,168,40,.25)}
+.hw{display:inline-block;min-width:2.2em;text-align:center;background:var(--soft);color:var(--muted);border-radius:8px;padding:0 .35em;margin:0 .1em;cursor:pointer;font-size:.8em}
+.hw-s.pk{background:rgba(242,168,40,.35);border-radius:6px;padding:0 .15em}
+.haf-acts{display:flex;gap:8px;margin-top:4px}
+.haf-rate{display:flex;gap:8px;flex-wrap:wrap}
+.mini-sel{width:auto;display:inline-block;padding:4px 8px;margin:0 0 0 6px;font-size:12px}
+details.card summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--dark)}
+/* ===== Gaya halaman mushaf (ikut app Quran.com) ===== */
+body[data-theme=dark]{--page-bg:#14130f;--page-border:#14130f;--page-inner:#14130f;--page-ink:#f4f0e4;--page-mark:#d4b16c;--head-bg:#14130f;--head-text:#f4f0e4}
+body[data-theme=light]{--head-bg:#ffffff;--head-text:#20352c}
+body[data-theme=cream]{--head-bg:#f8f2e4;--head-text:#31533d}
+.reader-topline{background:var(--page-bg);color:var(--head-text);border-radius:12px 12px 0 0;padding:12px 12px 8px;font-size:15px;font-weight:500;letter-spacing:0;margin-top:8px}
+.reader-topline .tl-s{display:inline-flex;align-items:center;gap:8px}
+.reader-topline .tl-s b{font:400 22px 'Amiri Quran','Amiri',serif;color:var(--page-mark)}
+.reader-page{border:0;border-radius:0 0 12px 12px;box-shadow:none;padding:4px 4px 10px}
+.reader-page:before{display:none}
+.mushaf-lines{min-height:0}
+.mrow{gap:.15em;min-height:1.8em;line-height:1.8}
+.mushaf-lines.glyph .w{font-family:var(--qf),'Amiri Quran','Amiri',serif;font-weight:400;padding:0}
+.mushaf-lines.glyph .mrow{line-height:1.9}
+.w.ge.done{color:#4cc978}
+.w.ge.bm{color:var(--gold)}
+.w.ge.nt{text-decoration:underline dotted}
+.reader-bottomline span{border:0;font-size:15px;font-weight:500;color:var(--page-ink);opacity:.85}
+.mhead{border-color:var(--page-mark);color:var(--page-ink)}
+
+/* ===== QURAN LEARNING 6.0 PREMIUM RESPONSIVE DESIGN ===== */
+:root{--green:#20372d;--accent:#20372d;--dark:#182a22;--gold:#c7aa72;--bg:#f5f1e9;--card:#fffdf9;--text:#26332c;--muted:#817f75;--line:#e9e2d6;--soft:#eee9df;--note-bg:#f2eadc;--note-text:#65553b}
+body{background:#f5f1e9;color:#26332c} .app{max-width:100%;width:100%;min-height:100vh;padding-bottom:88px;background:#f5f1e9}
+header{display:none} main{max-width:1280px;margin:0 auto;padding:30px 34px 50px}
+.page{max-width:100%} h2,h3{letter-spacing:-.025em}
+.welcome-line{display:flex;justify-content:space-between;align-items:center;color:#6f756c;font-size:14px;margin:0 0 14px}.welcome-date{font-size:12px;color:#9b927f}
+.ql-hero{position:relative;overflow:hidden;min-height:270px;margin:0 0 20px;padding:38px 42px;border-radius:26px;background:linear-gradient(90deg,rgba(249,245,236,.98) 0%,rgba(249,245,236,.94) 42%,rgba(249,245,236,.15) 100%),url('https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1800&q=85') center 48%/cover,#e8dfce;color:#202c24;box-shadow:0 10px 30px rgba(49,42,29,.06)}
+.hero-copy{position:relative;z-index:2;max-width:560px}.eyebrow{font-size:10px;letter-spacing:1.6px;font-weight:800;color:#9c8556}.ql-hero h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(34px,4vw,54px);line-height:1.03;margin:13px 0;color:#1f2d25}.ql-hero p{font-size:15px;color:#64665d;margin:12px 0 20px}.ql-hero .primary{background:#20372d;color:#fffdf8;padding:14px 22px;border-radius:30px;display:inline-flex;gap:18px;align-items:center}.hero-art{display:none}
+.home-summary{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(230px,.9fr);gap:16px}.card{background:#fffdf9;border-color:#eee7dc;box-shadow:0 5px 18px rgba(51,43,31,.035);border-radius:20px}.resume-card{display:flex;align-items:center;gap:17px;padding:20px;margin:0;min-width:0}.resume-icon{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:#f1e8d7;color:#927644;font-size:30px;flex:none}.resume-copy{flex:1;min-width:0}.resume-copy small,.achievement-top small,.daily-card small{font-size:9px;letter-spacing:1.1px;color:#9a8a6b;font-weight:800}.resume-copy h3{margin:5px 0;font:700 22px Georgia,serif;color:#25342b}.resume-copy p{margin:0;color:#77766d;font-size:12px}.resume-card .secondary{border-radius:30px;padding:12px 17px;background:#f1eee6;color:#2d382f;white-space:nowrap}.achievement{margin:0;padding:18px 20px;background:#f2e8d8}.achievement-top{display:flex;align-items:center;gap:9px}.achievement-top span{width:34px;height:34px;border-radius:50%;background:#e8d9bd;display:grid;place-items:center}.achievement>strong{display:block;font:48px Georgia,serif;color:#29372e;margin:3px 0}.achievement-bottom{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#777060}.mini-bars{height:32px;display:flex;align-items:end;gap:5px}.mini-bars i{width:8px;border-radius:6px 6px 2px 2px;background:#c6ad7d;height:35%}.mini-bars i:nth-child(2){height:55%}.mini-bars i:nth-child(3){height:72%}.mini-bars i:nth-child(4){height:88%}.mini-bars i:nth-child(5){height:100%}
+.section-heading{display:flex;align-items:end;justify-content:space-between;margin:27px 0 12px}.section-heading h3{font:700 25px Georgia,serif;color:#26352c;margin:5px 0 0}.text-link{border:0;background:transparent;color:#4d594f;font:600 12px inherit;cursor:pointer;padding:8px}.module-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0}.module{position:relative;min-height:160px;border-radius:19px;padding:20px;background:#fffdf9;box-shadow:0 4px 15px rgba(51,43,31,.035);transition:transform .18s,border-color .18s}.module:hover{transform:translateY(-2px);border-color:#cdb98f}.module-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#e9eee8;color:#274434;font-size:24px}.module-icon.gold{background:#f2eadb;color:#a1844f}.module-icon.sand{background:#eee5d9;color:#8e7350}.module strong{font:700 18px Georgia,serif;margin-top:15px}.module small{display:block;font-size:12px;line-height:1.5;margin-top:5px;max-width:220px}.module>b{position:absolute;right:17px;bottom:16px;width:27px;height:27px;border-radius:50%;background:#f3eee4;display:grid;place-items:center;color:#5d614f}.home-lower{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:17px}.daily-card{display:flex;align-items:center;gap:15px;padding:20px;margin:0;background:#f1eadf}.daily-mark{font-size:34px;color:#b49a67}.daily-card p{font:16px/1.55 Georgia,serif;color:#4d5147;margin:5px 0 0}.progress-card{margin:0}.progress-meta{display:flex;justify-content:space-between;font-size:12px;color:#77766d;margin-top:12px}.progress-card .text-link{margin-top:8px;padding-left:0}.progress-fill{background:#a9905f}
+/* Desktop navigation becomes a persistent emerald rail. */
+.bottom-nav{left:18px;top:18px;bottom:18px;transform:none;width:190px;max-width:190px;border:0;border-radius:22px;background:#1f332a;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:28px 14px;gap:8px;box-shadow:0 12px 30px rgba(20,35,27,.12)}.bottom-nav:before{content:'۞  Quran\A Learning';white-space:pre;display:block;color:#e7d8b7;font:22px/1.3 Georgia,serif;text-align:center;padding:0 0 30px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:12px}.nav-btn{flex-direction:row;justify-content:flex-start;gap:13px;color:#d4dbd4;font-size:13px;padding:12px 13px;border-radius:14px}.nav-btn span{font-size:19px;width:24px}.nav-btn.active{background:rgba(213,190,143,.17);color:#f4e8cf}.app{padding-left:220px}.player{left:220px;max-width:calc(100% - 230px)}
+/* Detail modules */
+.tj-item,.mk-l{border-radius:14px!important}.anatomy-card{padding:18px}.anatomy-head{display:flex;justify-content:space-between;gap:12px;align-items:start}.anatomy-head small{font-size:9px;letter-spacing:1px;color:#9b855d;font-weight:800}.anatomy-head h3{font:700 21px Georgia,serif;margin:5px 0}.anatomy-head p{margin:0}.anatomy-tag{background:#f1eadc;color:#806b46;border-radius:30px;padding:8px 12px;font-size:11px;white-space:nowrap}.anatomy-svg{width:100%;max-height:290px;display:block;margin:8px auto}.anatomy-legend{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#888174}.audio-pending{display:inline-block;color:#8a7651;background:#f3ecdf;padding:9px 12px;border-radius:10px;font-size:11px}
+@media(max-width:760px){main{padding:20px 16px 28px}.app{padding-left:0;padding-bottom:85px}.bottom-nav{left:0;right:0;top:auto;bottom:0;width:100%;max-width:none;height:72px;border-radius:18px 18px 0 0;padding:8px 3px calc(8px + env(safe-area-inset-bottom));flex-direction:row;justify-content:space-around;gap:0}.bottom-nav:before{display:none}.nav-btn{flex:1;flex-direction:column;justify-content:center;gap:3px;padding:5px 1px;font-size:9px;border-radius:10px}.nav-btn span{font-size:19px;width:auto}.player{left:0;max-width:100%}.ql-hero{min-height:245px;padding:27px 23px;background:linear-gradient(90deg,rgba(249,245,236,.98) 0%,rgba(249,245,236,.89) 62%,rgba(249,245,236,.38) 100%),url('https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1000&q=80') center/cover}.ql-hero h2{font-size:37px}.ql-hero p{max-width:245px;font-size:13px}.home-summary{grid-template-columns:1fr}.resume-card{padding:15px;gap:11px}.resume-icon{width:52px;height:52px}.resume-copy h3{font-size:19px}.resume-copy p{font-size:10px}.resume-card .secondary{padding:10px;font-size:11px}.achievement{padding:13px 18px}.achievement>strong{font-size:38px}.section-heading{margin-top:24px}.section-heading h3{font-size:22px}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.module{min-height:145px;padding:15px 13px}.module strong{font-size:16px}.module small{font-size:11px}.home-lower{grid-template-columns:1fr}.daily-card{padding:15px}.daily-card p{font-size:14px}.welcome-line{font-size:12px}}
+@media(min-width:761px) and (max-width:1050px){.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app{padding-left:205px}.bottom-nav{width:175px;max-width:175px}.home-lower{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* QL6 PREMIUM ENHANCEMENT */
+:root{--bg:#f5f0e7;--card:#fffdf8;--text:#222b25;--muted:#777d73;--green:#183b2e;--dark:#172d23;--accent:#244b38;--gold:#c8aa70;--line:#e9e1d4;--soft:#f1eadf;--note-bg:#f4ead9;--note-text:#685333}
+body{background:#f5f0e7;color:#252c26} .app{max-width:100%;min-height:100vh;background:#f5f0e7;padding-bottom:90px} header{display:none} main{max-width:1500px;margin:0 auto;padding:24px 28px 42px}
+#ql6-sidebar{position:fixed;z-index:20;left:0;top:0;bottom:0;width:218px;background:#172c23;color:#f7f0df;padding:25px 16px;display:flex;flex-direction:column;box-shadow:5px 0 24px #172c2314}
+.ql6-brand{padding:10px 12px 32px;text-align:center;color:#e7d5a7}.ql6-brand .mark{font-size:42px;line-height:1}.ql6-brand strong{display:block;font:26px Georgia,serif;margin-top:8px}.ql6-brand small{font-size:9px;letter-spacing:2px;color:#cbb98f}
+.ql6-nav{display:grid;gap:7px}.ql6-nav button{border:0;background:transparent;color:#d9dfd8;text-align:left;padding:13px 14px;border-radius:14px;font:500 14px 'DM Sans';cursor:pointer}.ql6-nav button.active,.ql6-nav button:hover{background:#ffffff1b;color:#fff5df;border-left:3px solid #c8aa70}.ql6-nav button span{display:inline-block;width:28px;font-size:17px}.ql6-side-bottom{margin-top:auto;padding:10px;color:#c8aa70;font-size:11px;text-align:center}
+#home{max-width:1180px;margin:0 auto}.ql6-welcome{position:relative;overflow:hidden;min-height:270px;border-radius:28px;padding:48px 42px;background:linear-gradient(90deg,#f6f0e6 0%,#f5f0e8eF 43%,#f5f0e800 100%),url('https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1800&q=85') center 48%/cover;box-shadow:0 12px 32px #4034210b;margin-bottom:18px;display:flex;align-items:center}
+.ql6-welcome-copy{max-width:560px;position:relative;z-index:1}.ql6-eyebrow{font:15px Georgia,serif;color:#343b32}.ql6-welcome h2{font: bold clamp(34px,4vw,52px)/1.04 Georgia,serif;color:#1e2b22;margin:12px 0}.ql6-welcome p{font:17px Georgia,serif;color:#45483e;margin:12px 0 22px}.ql6-continue{display:inline-flex;align-items:center;gap:18px;border:0;border-radius:30px;background:#1a3529;color:white;padding:14px 24px;font-weight:700;cursor:pointer}
+.ql6-overview{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,.8fr);gap:16px;margin:16px 0 28px}.ql6-resume,.ql6-score{background:#fffdf8;border:1px solid #eee6da;border-radius:22px;padding:22px;display:flex;align-items:center;gap:18px;box-shadow:0 6px 22px #3a30200a}.ql6-resume .book{width:68px;height:68px;border-radius:50%;background:#f4ead9;color:#80653b;display:grid;place-items:center;font-size:32px;flex-shrink:0}.ql6-resume h3,.ql6-score h3{font: bold 21px Georgia,serif;margin:6px 0;color:#222b24}.ql6-resume p,.ql6-score p{margin:3px 0;color:#6f7169;font-size:13px}.ql6-resume button{margin-left:auto;white-space:nowrap;border:0;border-radius:24px;background:#f0eadf;padding:12px 18px;color:#26352b;font-weight:700;cursor:pointer}.ql6-score{background:#f5e9d7;justify-content:space-between}.ql6-score strong{font:42px Georgia,serif;color:#202820}.ql6-section-title{display:flex;justify-content:space-between;align-items:center;margin:28px 0 12px}.ql6-section-title h3{font: bold 24px Georgia,serif;margin:0;color:#1d2921}.ql6-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.ql6-module{min-height:150px;text-align:left;background:#fffdf8;border:1px solid #eee7dc;border-radius:20px;padding:20px;box-shadow:0 5px 18px #3a30200a;cursor:pointer;color:#263129;transition:transform .18s,box-shadow .18s}.ql6-module:hover{transform:translateY(-3px);box-shadow:0 12px 26px #3a302018}.ql6-module .ico{font-size:30px;color:#9d8556}.ql6-module strong{display:block;font: bold 17px Georgia,serif;margin:12px 0 5px}.ql6-module small{color:#73766d;font-size:12px;line-height:1.5}.ql6-daily{margin-top:18px;background:#eae3d5;border-radius:18px;padding:17px 20px;color:#4f503f;font-size:13px}
+.page:not(#home){max-width:1120px;margin:0 auto;background:#fffdf8;border:1px solid #eee7dc;border-radius:24px;padding:26px;box-shadow:0 8px 26px #3a30200a;min-height:65vh}.page:not(#home) h2{font: bold 30px Georgia,serif;color:#203329}
+.bottom-nav{display:none}.ql6-audio-link{display:inline-flex;align-items:center;gap:8px;margin:8px 8px 0 0;padding:10px 13px;border-radius:12px;background:#1b382b;color:#fff;text-decoration:none;font-size:12px;font-weight:700}.ql6-audio-link.alt{background:#f0e8da;color:#3d443b}.ql6-audio-panel{background:#f7f1e7;border:1px solid #e8ddca;border-radius:16px;padding:16px;margin:12px 0}.ql6-letter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:9px;margin:14px 0}.ql6-letter-grid button{border:1px solid #e8dfd1;background:#fffdf8;border-radius:14px;padding:12px 6px;cursor:pointer;color:#28372d}.ql6-letter-grid b{font:32px 'Amiri Quran','Amiri',serif;display:block}.ql6-letter-grid small{font-size:10px;color:#74786e}.ql6-rec-status{padding:12px;border-radius:12px;background:#edf3ed;color:#284936;margin:10px 0;font-size:13px}.ql6-rec-status.warn{background:#f7efdf;color:#6a5128}.ql6-rec-word{display:inline-block;padding:7px 10px;margin:4px;border-radius:9px;background:#f3ead8;font:22px 'Amiri Quran','Amiri',serif;direction:rtl}.ql6-rec-word.confirmed{background:#dceee0;color:#1e6035}.ql6-rec-word.error{background:#f7dddd;color:#8b2929}
+@media(min-width:900px){main{margin-left:218px}.app{padding-bottom:0}#home{padding:8px 6px}.ql6-welcome{min-height:280px}.page:not(#home){margin-left:0;margin-right:0}.ql6-side-bottom{display:block}}
+@media(max-width:899px){#ql6-sidebar{display:none}header{display:flex}main{padding:14px 14px 30px}.ql6-welcome{min-height:260px;padding:28px 24px;background-position:62% center}.ql6-welcome h2{font-size:34px}.ql6-welcome p{font-size:14px;max-width:260px}.ql6-overview{grid-template-columns:1fr}.ql6-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ql6-module{min-height:132px;padding:15px}.ql6-module strong{font-size:15px}.page:not(#home){padding:18px 14px;border-radius:18px}.bottom-nav{display:flex}}
+@media(max-width:390px){.ql6-welcome{padding:24px 18px}.ql6-welcome h2{font-size:29px}.ql6-resume{gap:10px;padding:16px}.ql6-resume .book{width:48px;height:48px}.ql6-resume button{padding:10px;font-size:11px}.ql6-score{padding:16px}}
+
+</style>
+
+<style id="ql6-fixed-recorder-css">
+.ql6-rec-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ql6-rec-controls label{grid-column:1/-1}
+.ql6-rec-controls input{width:100%;margin-top:6px}
+.ql6-rec-status{padding:12px;border-radius:12px;background:var(--soft);font-size:13px;line-height:1.5}
+.ql6-recording{display:grid;gap:7px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ql6-recording small{color:var(--muted)}
+.ql6-recording audio{width:100%;max-width:100%}
+@media(max-width:420px){.ql6-rec-controls{grid-template-columns:1fr}.ql6-rec-controls label{grid-column:auto}}
+</style>
+
+</head>
+<body data-theme="cream" class="ql6">
+<div class="app">
+<header>
+<div class="brand"><div class="logo">۞</div><div><h1>Quran Learning</h1><small>LEARN • READ • MEMORIZE</small></div></div>
+<div class="avatar" id="headerAvatar">SA</div>
+</header>
+<main>
+
+<section class="page active" id="home">
+<div class="welcome-line"><span>Assalamualaikum,</span><span class="welcome-date" id="todayLabel">Selamat datang</span></div>
+<div class="hero ql-hero">
+ <div class="hero-copy"><span class="eyebrow">QURAN LEARNING • BELAJAR SEPANJANG HAYAT</span>
+ <h2>Dekati al-Quran,<br>setiap hari.</h2>
+ <p>Ilmu yang mendamaikan, panduan sepanjang masa.</p>
+ <button class="primary" onclick="continueReading()" id="continueBtn">Teruskan Pembelajaran <span>→</span></button></div>
+ <div class="hero-art" aria-hidden="true"><div class="sun-disc"></div><div class="mosque"><div class="dome"></div><div class="minaret m1"></div><div class="minaret m2"></div><div class="mosque-body"><i></i><i></i><i></i></div></div></div>
+</div>
+<div class="home-summary">
+ <div class="resume-card card">
+  <div class="resume-icon">▤</div><div class="resume-copy"><small>TERUSKAN DARI SINI</small><h3>Al-Quran</h3><p id="resumeInfo">Halaman terakhir • Sambung bacaan anda</p></div>
+  <button class="secondary" onclick="continueReading()">Sambung <span>→</span></button>
+ </div>
+ <div class="achievement card"><div class="achievement-top"><span>🏆</span><small>PRESTASI ANDA</small></div><strong id="homeProgressPct">0%</strong><div class="achievement-bottom"><span>Kemajuan bacaan</span><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+</div>
+<div class="section-heading"><div><span class="eyebrow">TEROKAI & BELAJAR</span><h3>Pusat Pembelajaran</h3></div><button class="text-link" onclick="openPage('akademi')">Lihat semua →</button></div>
+<div class="module-grid ql-modules">
+ <button class="module" onclick="openPage('hafazan')"><span class="module-icon">▤</span><strong>Hafazan</strong><small>Rakaman dan semakan bacaan anda.</small><b>→</b></button>
+ <button class="module" onclick="openPage('tajwid')"><span class="module-icon gold">♬</span><strong>Tajwid</strong><small>Fahami hukum bacaan dengan mudah.</small><b>→</b></button>
+ <button class="module" onclick="openPage('makhraj')"><span class="module-icon sand">◉</span><strong>Makhraj</strong><small>Kenali tempat keluar setiap huruf.</small><b>→</b></button>
+ <button class="module" onclick="openPage('koleksi')"><span class="module-icon">▣</span><strong>Nota & Penanda</strong><small>Simpan ayat kegemaran anda.</small><b>→</b></button>
+ <button class="module" onclick="openPage('quran')"><span class="module-icon gold">۞</span><strong>Al-Quran</strong><small>Baca 114 surah dan 30 juzuk.</small><b>→</b></button>
+ <button class="module" onclick="openPage('progres')"><span class="module-icon sand">↗</span><strong>Kemajuan</strong><small>Lihat perjalanan pembelajaran.</small><b>→</b></button>
+</div>
+<div class="home-lower"><div class="card daily-card"><span class="daily-mark">۞</span><div><small>PERINGATAN HARIAN</small><p>Teruskan membaca dan menghafaz walaupun sedikit. Istiqamah itu lebih utama.</p></div></div>
+ <div class="card progress-card"><h3>📖 Kemajuan bacaan</h3><div class="progress-meta"><span>Ayat ditandakan selesai</span><strong id="progressText">0 ayat</strong></div><div class="progress-track"><div class="progress-fill" id="progressBar"></div></div><div class="progress-meta"><span>Halaman mushaf</span><strong id="pgText">0 / 604 halaman</strong></div><div class="progress-track"><div class="progress-fill" id="pgBar"></div></div><small class="sub" id="pgSub"></small><button class="text-link" onclick="openPage('progres')">Lihat kemajuan penuh →</button></div></div>
+</section>
+
+<section class="page" id="quran">
+<h2>Al-Quran</h2>
+<p class="sub">Pilih surah, juzuk atau cari ayat.</p>
+<div class="seg" id="qSeg">
+<button class="on" data-t="surah" onclick="setQTab('surah')">Surah</button>
+<button data-t="juz" onclick="setQTab('juz')">Juzuk</button>
+<button data-t="cari" onclick="setQTab('cari')">Cari ayat</button>
+</div>
+<div id="qSurah">
+<input id="surahSearch" placeholder="Cari nama surah atau nombor..." oninput="renderSurahs()">
+<div id="surahList"></div>
+</div>
+<div id="qJuz" style="display:none"><div class="juz-grid" id="juzGrid"></div></div>
+<div id="qCari" style="display:none">
+<input id="searchInput" placeholder="Cari dalam terjemahan, atau taip 2:255" onkeydown="if(event.key==='Enter')doSearch()">
+<button class="action" onclick="doSearch()">Cari</button>
+<div id="searchResults"></div>
+</div>
+</section>
+
+<section class="page" id="reader">
+<button class="back" onclick="openPage('quran')">← Senarai surah</button>
+<h2 id="readerTitle" style="margin-top:12px">Pembaca al-Quran</h2>
+<p class="sub" id="readerInfo">Riwayat Hafs • Mushaf Madani 604 halaman</p>
+<div class="reader-toolbar">
+<button id="pageModeBtn" class="secondary selected" onclick="setReaderMode('page')">Muka surat</button>
+<button id="scrollModeBtn" class="secondary" onclick="setReaderMode('scroll')">Scroll</button>
+</div>
+<div class="reader-toolbar">
+<button class="secondary" onclick="openAudioSheet()">🎧 Audio</button>
+<button class="secondary" onclick="openGoSheet()">🧭 Pergi</button>
+<button class="secondary" onclick="openSettingsSheet()">⚙ Tetapan</button>
+</div>
+<div id="readerContent"><div class="empty">Pilih surah untuk bermula.</div></div>
+<div id="pageNavigation" class="reader-nav">
+<button class="secondary" onclick="changePage(-1)">Sebelum →</button>
+<strong id="pageNumberLabel" onclick="openGoSheet()">1 / 604</strong>
+<button class="action" onclick="changePage(1)">← Seterusnya</button>
+</div>
+<div class="notice">Ketik mana-mana ayat untuk audio, penanda, nota, sorotan dan salin. Teks ialah teks digital Uthmani riwayat Hafs, bukan imej mushaf.</div>
+</section>
+
+<section class="page" id="koleksi">
+<h2>Penanda &amp; Nota</h2>
+<p class="sub">Ayat yang anda tandakan, catat dan sorot. Ketik untuk buka semula.</p>
+<div class="seg" id="collSeg">
+<button class="on" data-t="bm" onclick="setCollTab('bm')">🔖 Penanda</button>
+<button data-t="nt" onclick="setCollTab('nt')">📝 Nota</button>
+<button data-t="hl" onclick="setCollTab('hl')">🖍 Sorotan</button>
+</div>
+<div id="collList"></div>
+<div class="notice">Data disimpan pada pelayar telefon ini sahaja.</div>
+</section>
+
+<section class="page" id="akademi">
+<h2>Akademi Quran Learning</h2>
+<p class="sub">Ruang pembelajaran dan bimbingan al-Quran.</p>
+<div class="card">
+<div class="list-row"><b>Kelas Asas al-Quran</b><br>Pengenalan huruf hijaiyyah dan bacaan asas.</div>
+<div class="list-row"><b>Kelas Tajwid</b><br>Pembelajaran hukum tajwid secara berperingkat.</div>
+<div class="list-row"><b>Kelas Hafazan</b><br>Latihan hafazan dan murajaah.</div>
+<div class="list-row"><b>Kelas Talaqqi</b><br>Bimbingan bacaan bersama guru.</div>
+</div>
+<div class="notice">Pendaftaran kelas dan sistem guru belum dibangunkan.</div>
+</section>
+
+<section class="page" id="profil">
+<h2>Profil Pengguna</h2>
+<p class="sub">Maklumat dan rekod pembelajaran anda.</p>
+<div class="card">
+<h3>Maklumat saya</h3>
+<input id="profileName" placeholder="Nama pengguna">
+<button class="action" onclick="saveProfile()">Simpan profil</button>
+</div>
+<div class="card">
+<h3>Ringkasan pembelajaran</h3>
+<p class="sub" id="profileProgress">0 ayat ditandakan selesai.</p>
+<p class="sub" id="profileHafazan">0 rekod hafazan.</p>
+<p class="sub" id="profileColl">0 penanda, 0 nota, 0 sorotan.</p>
+</div>
+<div class="notice">Profil ini disimpan pada pelayar telefon. Sistem akaun dan penyegerakan awan belum tersedia.</div>
+</section>
+
+<section class="page" id="progres">
+<button class="back" onclick="openPage('home')">← Utama</button>
+<h2 style="margin-top:12px">Kemajuan Bacaan</h2>
+<p class="sub">Halaman ditandakan sudah dibaca secara automatik selepas anda berada di halaman itu lebih 12 saat. Anda juga boleh menandakannya sendiri di bawah setiap halaman.</p>
+<div class="card" id="progSummary"></div>
+<div class="card"><h3>Juzuk</h3><div class="prog-juz" id="progJuz"></div></div>
+<div class="card"><h3>Peta 604 halaman</h3><div class="prog-map" id="progMap"></div><small class="sub">Hijau = sudah dibaca. Ketik untuk membuka halaman.</small></div>
+<button class="secondary" onclick="resetReadProgress()">Set semula kemajuan bacaan</button>
+</section>
+
+<section class="page" id="tajwid">
+<h2>Hukum Tajwid</h2>
+<p class="sub">Ketik satu hukum untuk penerangan, ayat contoh dan audio bacaan.</p>
+<div id="tajwidList"></div>
+<div id="tajwidDetail" style="display:none"></div>
+<div class="notice">Audio ialah bacaan penuh ayat oleh Mahmoud Khalil Al-Husary, bukan rakaman yang mengasingkan satu hukum. Dengar bahagian yang ditunjukkan pada perkataan contoh. Gunakan butang Perlahan untuk menyemak. Sahkan bacaan anda melalui talaqqi dengan guru yang berkelayakan.</div>
+</section>
+
+<section class="page" id="makhraj">
+<h2>Makhraj Huruf</h2>
+<p class="sub">Lima kawasan, 17 makhraj. Ketik huruf untuk penerangan dan audio contoh.</p>
+<div id="makhrajList"></div>
+<div id="makhrajDetail" style="display:none"></div>
+<div class="notice">Audio ialah bacaan ayat oleh Mahmoud Khalil Al-Husary yang mengandungi huruf itu, bukan sebutan huruf secara berasingan. Makhraj hanya dapat dimantapkan melalui talaqqi dan musyafahah dengan guru.</div>
+</section>
+
+<section class="page" id="hafazan">
+<div id="hafHome">
+<h2>Hafazan</h2>
+<p class="sub">Tambah ayat yang anda hafaz, uji dari ingatan tanpa melihat teks, dan ikut jadual murajaah.</p>
+<div class="card" id="hafGoalCard"></div>
+<button class="primary" style="width:100%;margin:6px 0 4px" onclick="openAddHaf()">➕ Tambah hafazan</button>
+<div id="hafDue"></div>
+<div id="hafItems"></div>
+<details class="card"><summary>Catatan manual (rekod lama)</summary>
+<input id="hafSurah" placeholder="Nama surah / bahagian">
+<input id="hafAyat" placeholder="Ayat atau halaman">
+<select id="hafStatus"><option>Dalam hafazan</option><option>Selesai hafaz</option><option>Perlu murajaah</option></select>
+<button class="action" onclick="addHafazan()">Simpan rekod</button>
+<div id="hafazanList"></div>
+</details>
+<div class="notice">Data disimpan pada pelayar telefon ini sahaja. Penilaian dibuat oleh anda sendiri; app tidak menilai bacaan suara.</div>
+</div>
+<div id="hafSession" style="display:none"></div>
+</section>
+
+<footer>Quran Learning 6.0 • Belajar • Baca • Hafaz</footer>
+</main>
+
+<nav class="bottom-nav">
+<button class="nav-btn active" data-page="home" onclick="openPage('home')"><span>⌂</span>Utama</button>
+<button class="nav-btn" data-page="quran" onclick="openPage('quran')"><span>📖</span>Al-Quran</button>
+<button class="nav-btn" data-page="koleksi" onclick="openPage('koleksi')"><span>🔖</span>Penanda</button>
+<button class="nav-btn" data-page="hafazan" onclick="openPage('hafazan')"><span>🧠</span>Hafazan</button>
+<button class="nav-btn" data-page="profil" onclick="openPage('profil')"><span>👤</span>Profil</button>
+</nav>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet"></div>
+<div class="player" id="player">
+<div class="pl-info"><strong id="plTitle">—</strong><small id="plSub"></small></div>
+<button onclick="prevVerse()">⏮</button>
+<button id="plPlay" onclick="togglePlay()">⏸</button>
+<button onclick="nextVerse()">⏭</button>
+<button onclick="openAudioSheet()">⚙</button>
+<button onclick="stopAudio()">✕</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CLOUD='https://api.alquran.cloud/v1';
+const QAPI='https://api.quran.com/api/v4';
+const AUDIO_CDN='https://cdn.islamic.network/quran/audio/';
+const BASMALA='بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ';
+
+/* Ejaan nama surah (Melayu) */
+const SURAH_MS=['Al-Fatihah','Al-Baqarah',"Ali 'Imran","An-Nisa'","Al-Ma'idah","Al-An'am","Al-A'raf",'Al-Anfal','At-Taubah','Yunus','Hud','Yusuf',"Ar-Ra'd",'Ibrahim','Al-Hijr','An-Nahl',"Al-Isra'",'Al-Kahf','Maryam','Taha',"Al-Anbiya'",'Al-Hajj',"Al-Mu'minun",'An-Nur','Al-Furqan',"Asy-Syu'ara'",'An-Naml','Al-Qasas',"Al-'Ankabut",'Ar-Rum','Luqman','As-Sajdah','Al-Ahzab',"Saba'",'Fatir','Yasin','As-Saffat','Sad','Az-Zumar','Ghafir','Fussilat','Asy-Syura','Az-Zukhruf','Ad-Dukhan','Al-Jasiyah','Al-Ahqaf','Muhammad','Al-Fath','Al-Hujurat','Qaf','Az-Zariyat','At-Tur','An-Najm','Al-Qamar','Ar-Rahman',"Al-Waqi'ah",'Al-Hadid','Al-Mujadilah','Al-Hasyr','Al-Mumtahanah','As-Saff',"Al-Jumu'ah",'Al-Munafiqun','At-Taghabun','At-Talaq','At-Tahrim','Al-Mulk','Al-Qalam','Al-Haqqah',"Al-Ma'arij",'Nuh','Al-Jinn','Al-Muzzammil','Al-Muddaththir','Al-Qiyamah','Al-Insan','Al-Mursalat',"An-Naba'","An-Nazi'at","'Abasa",'At-Takwir','Al-Infitar','Al-Mutaffifin','Al-Insyiqaq','Al-Buruj','At-Tariq',"Al-A'la",'Al-Ghasyiyah','Al-Fajr','Al-Balad','Asy-Syams','Al-Lail','Ad-Duha','Asy-Syarh','At-Tin',"Al-'Alaq",'Al-Qadr','Al-Bayyinah','Az-Zalzalah',"Al-'Adiyat","Al-Qari'ah",'At-Takathur',"Al-'Asr",'Al-Humazah','Al-Fil','Quraisy',"Al-Ma'un",'Al-Kauthar','Al-Kafirun','An-Nasr','Al-Masad','Al-Ikhlas','Al-Falaq','An-Nas'];
+const AYAH_COUNTS=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+const MEDINAN=new Set([2,3,4,5,8,9,13,22,24,33,47,48,49,55,57,58,59,60,61,62,63,64,65,66,76,98,99,110]);
+const cum=[0];AYAH_COUNTS.forEach(n=>cum.push(cum[cum.length-1]+n));
+const toGlobal=(s,a)=>cum[s-1]+a;
+function fromGlobal(g){let s=1;while(s<114&&g>cum[s])s++;return{s,a:g-cum[s-1]};}
+function validVerse(s,a){return Number.isInteger(s)&&s>=1&&s<=114&&Number.isInteger(a)&&a>=1&&a<=AYAH_COUNTS[s-1];}
+const surahMs=n=>SURAH_MS[n-1]||('Surah '+n);
+
+const RECITERS=[['ar.alafasy','Mishary Alafasy'],['ar.abdulbasitmurattal','Abdul Basit (Murattal)'],['ar.husary','Mahmoud Al-Husary'],['ar.minshawi','Al-Minshawi'],['ar.abdurrahmaansudais','As-Sudais'],['ar.saoodshuraym','Saud Ash-Shuraym'],['ar.mahermuaiqly','Maher Al-Muaiqly'],['ar.hudhaify','Ali Al-Hudhaify'],['ar.ahmedajamy','Ahmed Al-Ajamy']];
+const TRANSLATIONS=[['ms.basmeih','Bahasa Melayu (Basmeih)'],['en.sahih','English (Sahih International)'],['id.indonesian','Bahasa Indonesia']];
+const BITRATES=[128,64,192];
+
+const $=id=>document.getElementById(id);
+const readStore=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const writeStore=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const toAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const snip=t=>{t=String(t||'');return t.length>70?t.slice(0,70)+'…':t;};
+async function jget(url,ms=15000){
+ const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
+ try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();}
+ finally{clearTimeout(t);}
+}
+let toastT;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2300);}
+
+/* ===== Keadaan & storan ===== */
+const DEFAULTS={theme:'cream',arSize:26,trSize:14,trEd:'ms.basmeih',showTr:false,dim:true,swipe:'mushaf',mode:'page'};
+let S=Object.assign({},DEFAULTS,readStore('ql5_settings',{}));
+if(S.mv!==2){S.theme='dark';S.mv=2;writeStore('ql5_settings',S);}
+let AU=Object.assign({reciter:'ar.alafasy',speed:1,eachRep:1,rangeRep:1},readStore('ql5_audio',{}));
+let completed=readStore('ql41_completed',[]);let doneSet=new Set(completed);
+let hafazan=readStore('ql41_hafazan',[]);
+let profile=readStore('ql41_profile',{name:'SA'});
+let bookmarks=readStore('ql5_bookmarks',[]);let bmSet=new Set(bookmarks.map(b=>b.key));
+let notes=readStore('ql5_notes',{});
+let highlights=readStore('ql5_highlights',{});
+let lastPage=readStore('ql5_lastpage',1);
+let currentSurah=readStore('ql5_lastsurah',1);
+let surahs=readStore('ql5_surahs',[]);
+let surahsReady=Promise.resolve();
+const reg=new Map();
+let curModel=null,curTr=new Map(),currentPage=lastPage,loadToken=0,scrollData=null,sheetKey=null;
+
+const surahAr=n=>{const s=surahs[n-1];return s&&s.name?s.name:'';};
+const surahArShort=n=>surahAr(n).replace(/^\S+\s+/,'');
+
+async function loadSurahs(){
+ if(surahs.length===114){renderSurahs();return;}
+ try{
+  const j=await jget(CLOUD+'/surah');
+  if(j.code===200&&Array.isArray(j.data)&&j.data.length===114){
+   surahs=j.data.map(s=>({number:s.number,name:s.name}));
+   writeStore('ql5_surahs',surahs);
+  }
+ }catch(e){}
+ renderSurahs();
+}
+
+/* ===== Tema & tetapan ===== */
+function applyTheme(){
+ document.body.dataset.theme=S.theme;
+ document.body.classList.toggle('dim',!!S.dim);
+ document.body.style.setProperty('--arfs',S.arSize+'px');
+ document.body.style.setProperty('--trfs',S.trSize+'px');
+}
+function setSetting(k,v,silent){
+ S[k]=v;writeStore('ql5_settings',S);
+ if(k==='theme'||k==='dim'){applyTheme();if(k==='theme'&&!silent)openSettingsSheet();return;}
+ if(k==='arSize'||k==='trSize'){
+  applyTheme();
+  const el=$(k==='arSize'?'arVal':'trVal');if(el)el.textContent=v;
+  if(S.mode==='page')fitPage();
+  return;
+ }
+ if(k==='trEd'){changeTranslation();return;}
+ if(k==='showTr'){renderCurrent();return;}
+}
+async function changeTranslation(){
+ if(S.mode==='page'){
+  try{curTr=await getTranslation(currentPage);}catch(e){curTr=new Map();toast('Terjemahan tidak dapat dimuatkan.');}
+  if(curModel)curModel.verses.forEach(v=>{const r=reg.get(v.key);if(r)r.tr=curTr.get(v.key)||'';});
+  renderPage();
+ }else loadSurahScroll(currentSurah);
+}
+function openSettingsSheet(){
+ const th=(v,l)=>`<button class="${S.theme===v?'on':''}" onclick="setSetting('theme','${v}')">${l}</button>`;
+ openSheet(`<h3>⚙ Tetapan bacaan</h3>
+ <label class="lbl">Tema</label>
+ <div class="seg" style="margin-top:4px">${th('cream','Krem')}${th('light','Cerah')}${th('dark','Gelap')}</div>
+ <label class="lbl">Terjemahan</label>
+ <select onchange="setSetting('trEd',this.value)">${TRANSLATIONS.map(t=>`<option value="${t[0]}"${S.trEd===t[0]?' selected':''}>${esc(t[1])}</option>`).join('')}</select>
+ <label class="toggle"><input type="checkbox" ${S.showTr?'checked':''} onchange="setSetting('showTr',this.checked)"> Papar terjemahan di bawah halaman</label>
+ <label class="toggle"><input type="checkbox" ${S.dim?'checked':''} onchange="setSetting('dim',this.checked)"> Malapkan ayat lain semasa bacaan audio</label>
+ <label class="lbl">Saiz tulisan Arab (mod Scroll &amp; paparan ringkas): <b id="arVal">${S.arSize}</b>px</label>
+ <input type="range" min="18" max="42" value="${S.arSize}" oninput="setSetting('arSize',+this.value,true)">
+ <label class="lbl">Saiz terjemahan: <b id="trVal">${S.trSize}</b>px</label>
+ <input type="range" min="12" max="24" value="${S.trSize}" oninput="setSetting('trSize',+this.value,true)">
+ <label class="lbl">Arah leret muka surat</label>
+ <select onchange="setSetting('swipe',this.value)">
+  <option value="mushaf"${S.swipe==='mushaf'?' selected':''}>Leret ke kanan = seterusnya (gaya mushaf)</option>
+  <option value="normal"${S.swipe==='normal'?' selected':''}>Leret ke kiri = seterusnya</option>
+ </select>`);
+}
+
+/* ===== Helaian bawah ===== */
+function openSheet(html){
+ $('sheet').innerHTML='<div class="grab"></div>'+html;
+ $('overlay').classList.add('show');
+ requestAnimationFrame(()=>$('sheet').classList.add('show'));
+}
+function closeSheet(){
+ $('sheet').classList.remove('show');$('overlay').classList.remove('show');
+ sheetKey=null;clearSel();
+}
+function clearSel(){document.querySelectorAll('#readerContent .sel').forEach(e=>e.classList.remove('sel'));}
+function markSelected(key){
+ clearSel();
+ document.querySelectorAll(`#readerContent [data-key="${key}"]`).forEach(e=>{if(!e.classList.contains('tr-item'))e.classList.add('sel');});
+}
+
+/* ===== Navigasi halaman ===== */
+function openPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id)?.classList.add('active');
+ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id||(id==='reader'&&b.dataset.page==='quran')));
+ if(id==='quran')renderSurahs();
+ if(id==='hafazan')renderHafazan();
+ if(id==='profil')renderProfile();
+ if(id==='koleksi')renderKoleksi();
+ if(id==='progres')renderProgress();
+ if(id==='tajwid')renderTajwid();
+ if(id==='makhraj')renderMakhraj();
+ if(id==='reader')requestAnimationFrame(()=>{if(S.mode==='page')fitPage();});
+ window.scrollTo(0,0);
+}
+function setQTab(t){
+ document.querySelectorAll('#qSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ $('qSurah').style.display=t==='surah'?'block':'none';
+ $('qJuz').style.display=t==='juz'?'block':'none';
+ $('qCari').style.display=t==='cari'?'block':'none';
+}
+function renderSurahs(){
+ const q=($('surahSearch')?.value||'').trim();
+ const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+ const nq=norm(q);
+ let h='';
+ for(let n=1;n<=114;n++){
+  const ms=surahMs(n);
+  if(q&&!(String(n)===q||(nq&&norm(ms).includes(nq))||surahAr(n).includes(q)))continue;
+  h+=`<div class="surah-item" onclick="openSurah(${n})"><div><strong>${n}. ${esc(ms)}</strong><small>${MEDINAN.has(n)?'Madaniyyah':'Makkiyyah'} • ${AYAH_COUNTS[n-1]} ayat</small></div><div class="surah-ar">${esc(surahArShort(n))}</div></div>`;
+ }
+ $('surahList').innerHTML=h||'<div class="empty">Surah tidak ditemui.</div>';
+}
+function renderJuzGrid(){
+ let h='';for(let n=1;n<=30;n++)h+=`<button class="juz-btn" onclick="openJuz(${n})">Juzuk ${n}</button>`;
+ $('juzGrid').innerHTML=h;
+}
+
+/* ===== Pengambilan data halaman ===== */
+const stripMarks=t=>t.replace(/[\u0640\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/\u0671/g,'\u0627');
+function stripBasmalah(text){
+ const w=String(text||'').trim().split(/\s+/);
+ if(w.length>=4&&stripMarks(w[0])==='بسم'&&stripMarks(w[1])==='الله')return w.slice(4).join(' ');
+ return text;
+}
+const arCache=new Map();let qcomFails=0;
+async function getArabicPage(page){
+ if(arCache.has(page))return arCache.get(page);
+ let model=null;
+ if(qcomFails<2){
+  try{model=await fetchQcomPage(page);}catch(e){qcomFails++;}
+ }
+ if(!model)model=await fetchCloudPage(page);
+ model.fontOK=false;
+ if(model.glyph)model.fontOK=await loadPageFont(page);
+ arCache.set(page,model);
+ return model;
+}
+async function fetchQcomPage(page){
+ let verses=[],p=1,guard=0;
+ while(guard++<4){
+  const j=await jget(`${QAPI}/verses/by_page/${page}?words=true&word_fields=code_v1,text_uthmani,line_number&mushaf=2&per_page=50&page=${p}`);
+  if(!j||!Array.isArray(j.verses))throw new Error('bad');
+  verses=verses.concat(j.verses);
+  const nx=j.pagination&&j.pagination.next_page;
+  if(nx)p=nx;else break;
+ }
+ if(!verses.length)throw new Error('empty');
+ let hasLine=false;
+ for(const v of verses){
+  if(!v.verse_key||!Array.isArray(v.words)||!v.words.length)throw new Error('nowords');
+  for(const w of v.words)if(Number.isFinite(w.line_number))hasLine=true;
+ }
+ if(!hasLine)throw new Error('noline');
+ return buildQcomModel(page,verses);
+}
+function buildQcomModel(page,verses){
+ const vlist=[],words=[];let juz=0;
+ for(const v of verses){
+  const [s,a]=v.verse_key.split(':').map(Number);
+  const g=toGlobal(s,a);
+  juz=juz||v.juz_number||0;
+  const parts=[];let last=null,hadEnd=false,first=true;
+  for(const w of v.words){
+   const txt=String(w.text_uthmani||'').trim();
+   const isEnd=w.char_type_name==='end'||/^[\u0660-\u0669\u06F0-\u06F9\d]+$/.test(txt);
+   const line=Number.isFinite(w.line_number)?w.line_number:(last?last.line:1);
+   const item={g,s,a,key:s+':'+a,line,end:isEnd,t:isEnd?'':txt,c:cleanGlyph(w.code_v1),first:first&&!isEnd};
+   if(!isEnd)first=false;
+   words.push(item);last=item;
+   if(isEnd)hadEnd=true;else parts.push(txt);
+  }
+  if(!hadEnd&&last)words.push(Object.assign({},last,{end:true,t:'',c:'',first:false}));
+  vlist.push({g,s,a,key:s+':'+a,ar:parts.join(' ')});
+ }
+ const map=new Map();
+ for(const it of words){if(!map.has(it.line))map.set(it.line,[]);map.get(it.line).push(it);}
+ const nums=[...map.keys()].sort((x,y)=>x-y);
+ const rows=[];
+ for(const n of nums){
+  const items=map.get(n),f=items[0];
+  if(f.first&&f.a===1){
+   rows.push({type:'head',s:f.s});
+   if(f.s!==1&&f.s!==9)rows.push({type:'bism'});
+  }
+  rows.push({type:'text',items});
+ }
+ return{page,source:'qcom',verses:vlist,rows,juz,glyph:words.some(it=>it.c)&&words.every(it=>it.end||!!it.c)};
+}
+async function fetchCloudPage(page){
+ const j=await jget(`${CLOUD}/page/${page}/quran-uthmani`);
+ if(j.code!==200||!j.data||!Array.isArray(j.data.ayahs))throw new Error('cloud');
+ return buildCloudModel(page,j.data.ayahs);
+}
+function buildCloudModel(page,ayahs){
+ const vlist=[],rows=[];let cur=null;
+ const juz=ayahs[0]?ayahs[0].juz||0:0;
+ for(const a of ayahs){
+  const s=a.surah.number;let t=a.text;
+  if(a.numberInSurah===1&&s!==1&&s!==9)t=stripBasmalah(t);
+  const v={g:a.number,s,a:a.numberInSurah,key:s+':'+a.numberInSurah,ar:t};
+  vlist.push(v);
+  if(a.numberInSurah===1){
+   rows.push({type:'head',s});
+   if(s!==1&&s!==9)rows.push({type:'bism'});
+   cur=null;
+  }
+  if(!cur){cur={type:'flow',verses:[]};rows.push(cur);}
+  cur.verses.push(v);
+ }
+ return{page,source:'cloud',verses:vlist,rows,juz};
+}
+const trCache=new Map();
+async function getTranslation(page){
+ const ed=S.trEd,ck=ed+'|'+page;
+ if(trCache.has(ck))return trCache.get(ck);
+ const j=await jget(`${CLOUD}/page/${page}/${ed}`);
+ if(j.code!==200||!j.data)throw new Error('tr');
+ const m=new Map(j.data.ayahs.map(a=>[a.surah.number+':'+a.numberInSurah,a.text]));
+ trCache.set(ck,m);return m;
+}
+const pageOfCache=new Map();
+async function pageOfGlobal(g){
+ if(pageOfCache.has(g))return pageOfCache.get(g);
+ const j=await jget(`${CLOUD}/ayah/${g}`);
+ const p=j.data.page;pageOfCache.set(g,p);return p;
+}
+const pageOfVerse=(s,a)=>pageOfGlobal(toGlobal(s,a));
+
+/* ===== Paparan muka surat ===== */
+function vClass(key){const h=highlights[key];return 'w'+(h?' hl-'+h.c:'');}
+function vWord(it,m){
+ if(m&&m.fontOK&&it.c){
+  const st=(doneSet.has(it.key)?' done':'')+(bmSet.has(it.key)?' bm':'')+(notes[it.key]?' nt':'');
+  return `<span class="${vClass(it.key)}${it.end?' ge'+st:''}" data-g="${it.g}" data-key="${it.key}">${it.c}</span>`;
+ }
+ if(it.end)return `<span class="${vClass(it.key)} aend${doneSet.has(it.key)?' done':''}${bmSet.has(it.key)?' bm':''}${notes[it.key]?' nt':''}" data-g="${it.g}" data-key="${it.key}">${toAr(it.a)}</span>`;
+ return `<span class="${vClass(it.key)}" data-g="${it.g}" data-key="${it.key}">${esc(it.t)}</span>`;
+}
+function headText(s){return esc(surahAr(s)||surahMs(s));}
+function renderRows(m){
+ return m.rows.map(r=>{
+  if(r.type==='head')return `<div class="mrow head"><div class="mhead">${headText(r.s)}</div></div>`;
+  if(r.type==='bism')return `<div class="mrow bism">${BASMALA}</div>`;
+  if(r.type==='text')return `<div class="mrow txt">${r.items.map(it=>vWord(it,m)).join('')}</div>`;
+  return `<div class="flowp">${r.verses.map(v=>`<span class="${vClass(v.key)}" data-g="${v.g}" data-key="${v.key}">${esc(v.ar)}</span> <span class="${vClass(v.key)} aend${doneSet.has(v.key)?' done':''}${bmSet.has(v.key)?' bm':''}${notes[v.key]?' nt':''}" data-g="${v.g}" data-key="${v.key}">${toAr(v.a)}</span>`).join(' ')}</div>`;
+ }).join('');
+}
+function renderPage(){
+ const m=curModel;if(!m)return;
+ const names=[...new Set(m.verses.map(v=>v.s))];
+ const label=names.map(surahMs).join(' • ');
+ let html=`<div class="reader-topline"><span>${m.juz?"Juz' "+m.juz:''}</span><span class="tl-s">${esc(label)} <b>${esc(surahArShort(names[0]))}</b></span></div><div class="reader-page${Q.on?' is-playing':''}"><div class="mushaf-lines${m.source==='cloud'?' flowmode':''}${m.fontOK?' glyph':''}" id="mushafLines"${m.fontOK?` style="--qf:'p${m.page}-v1'"`:''}>${renderRows(m)}</div><div class="reader-bottomline"><span>${m.page}</span></div></div><div class="read-row"><span id="readLabel"></span><button id="readBtn" class="secondary" onclick="toggleRead(currentPage)"></button></div>`;
+ if(S.showTr){
+  html+='<div class="tr-list">'+m.verses.map(v=>`<div class="tr-item" data-g="${v.g}" data-key="${v.key}"><b>${v.key}</b>${esc(curTr.get(v.key)||'Terjemahan tidak tersedia.')}</div>`).join('')+'</div>';
+ }
+ $('readerContent').innerHTML=html;
+ $('readerTitle').textContent=surahMs(m.verses[0]?m.verses[0].s:1);
+ $('readerInfo').textContent=m.source==='qcom'?'Riwayat Hafs • Susunan baris Mushaf Madani • Halaman '+m.page:'Riwayat Hafs • Paparan ringkas (data baris tidak tersedia) • Halaman '+m.page;
+ $('pageNumberLabel').textContent=m.page+' / 604';
+ fitPage();
+ refreshReadRow();
+ if(Q.on&&playingG)paintPlaying(playingG);
+ if(sheetKey)markSelected(sheetKey);
+}
+function fitPage(){
+ const box=$('mushafLines');if(!box)return;
+ if(box.classList.contains('flowmode')){box.style.setProperty('--mfs',S.arSize+'px');return;}
+ const W=box.clientWidth;if(!W)return;
+ const rows=[...box.querySelectorAll('.mrow.txt')];
+ const set=v=>box.style.setProperty('--mfs',v+'px');
+ let fs=Math.min(46,Math.max(14,W/8));set(fs);
+ let guard=0;
+ while(guard++<140&&fs>12&&rows.some(r=>r.scrollWidth>r.clientWidth+1)){fs-=0.5;set(fs);}
+ rows.forEach(r=>{
+  r.classList.remove('short');
+  let sum=0;r.childNodes.forEach(c=>{sum+=c.offsetWidth||0;});
+  if(sum<W*0.7)r.classList.add('short');
+ });
+}
+async function loadPage(page,focusKey,noScroll){
+ page=Math.min(604,Math.max(1,parseInt(page)||1));
+ const token=++loadToken;currentPage=page;
+ $('pageNumberLabel').textContent=page+' / 604';
+ $('readerContent').innerHTML=`<div class="empty">Memuatkan halaman ${page}...</div>`;
+ try{
+  await surahsReady;
+  const [model,tr]=await Promise.all([getArabicPage(page),getTranslation(page).catch(()=>new Map())]);
+  if(token!==loadToken)return;
+  curModel=model;curTr=tr;
+  model.verses.forEach(v=>reg.set(v.key,Object.assign({},v,{page:model.page,tr:tr.get(v.key)||''})));
+  lastPage=page;writeStore('ql5_lastpage',page);
+  if(model.verses[0]){currentSurah=model.verses[0].s;writeStore('ql5_lastsurah',currentSurah);}
+  renderPage();
+  scheduleRead(page);
+  afterPageRender(focusKey,noScroll);
+ }catch(e){
+  if(token!==loadToken)return;
+  $('readerContent').innerHTML=`<div class="notice">Halaman tidak dapat dimuatkan. Sila semak sambungan internet dan cuba semula.</div><button class="action" onclick="loadPage(${page})">Cuba semula</button>`;
+ }
+}
+function afterPageRender(focusKey,noScroll){
+ if(document.fonts){
+  try{document.fonts.load('24px "Amiri Quran"',BASMALA).then(()=>{if(S.mode==='page')fitPage();});}catch(e){}
+  document.fonts.ready.then(()=>{if(S.mode==='page')fitPage();});
+ }
+ if(focusKey){
+  const els=document.querySelectorAll(`#readerContent [data-key="${focusKey}"]`);
+  els.forEach(e=>e.classList.add('flash'));
+  if(els[0])els[0].scrollIntoView({block:'center'});
+ }else if(!noScroll)window.scrollTo(0,0);
+ setTimeout(()=>{if(currentPage<604)getArabicPage(currentPage+1).catch(()=>{});},700);
+}
+function changePage(step){
+ if(S.mode!=='page')return;
+ const next=currentPage+step;
+ if(next<1||next>604)return;
+ loadPage(next);
+}
+function renderCurrent(){if(S.mode==='page')renderPage();else renderScroll();}
+
+/* ===== Mod scroll ===== */
+async function loadSurahScroll(n){
+ currentSurah=n;writeStore('ql5_lastsurah',n);
+ $('readerTitle').textContent=surahMs(n);
+ $('readerInfo').textContent='Riwayat Hafs • Mod scroll';
+ $('readerContent').innerHTML='<div class="empty">Memuatkan surah...</div>';
+ try{
+  await surahsReady;
+  const j=await jget(`${CLOUD}/surah/${n}/editions/quran-uthmani,${S.trEd}`);
+  if(j.code!==200)throw new Error('API');
+  const ar=j.data[0].ayahs,tr=j.data[1].ayahs;
+  scrollData={n,ar,tr};
+  ar.forEach((a,i)=>{
+   const key=n+':'+a.numberInSurah;let t=a.text;
+   if(a.numberInSurah===1&&n!==1&&n!==9)t=stripBasmalah(t);
+   reg.set(key,{g:a.number,s:n,a:a.numberInSurah,key,ar:t,page:a.page,tr:(tr[i]&&tr[i].text)||''});
+  });
+  renderScroll();
+  window.scrollTo(0,0);
+ }catch(e){
+  $('readerContent').innerHTML='<div class="notice">Surah tidak dapat dimuatkan. Semak internet dan cuba semula.</div><button class="action" onclick="loadSurahScroll('+n+')">Cuba semula</button>';
+ }
+}
+function renderScroll(){
+ if(!scrollData)return;
+ const n=scrollData.n;
+ let html=`<div class="scroll-head"><div class="mhead" style="display:inline-block">${headText(n)}</div></div>`;
+ if(n!==1&&n!==9)html+=`<div class="basmala">${BASMALA}</div>`;
+ scrollData.ar.forEach(a=>{
+  const key=n+':'+a.numberInSurah,v=reg.get(key);
+  const h=highlights[key];
+  html+=`<div class="ayah-card${h?' hl-'+h.c:''}" data-key="${key}" data-g="${v.g}">
+   <div class="reader-meta"><span>${key}${doneSet.has(key)?' ✓':''}${bmSet.has(key)?' 🔖':''}${notes[key]?' 📝':''}</span><span><button class="secondary" onclick="playVerse('${key}')">▶</button><button class="secondary" onclick="openVerseSheet('${key}')">⋯</button></span></div>
+   <div class="ayah-ar">${esc(v.ar)}</div>
+   <div class="ayah-ms">${esc(v.tr)}</div>
+  </div>`;
+ });
+ const y=window.scrollY;
+ $('readerContent').innerHTML=html;
+ window.scrollTo(0,y);
+ if(Q.on&&playingG)paintPlaying(playingG);
+ if(sheetKey)markSelected(sheetKey);
+}
+
+/* ===== Mod bacaan ===== */
+function setModeUI(){
+ $('pageModeBtn').classList.toggle('selected',S.mode==='page');
+ $('scrollModeBtn').classList.toggle('selected',S.mode==='scroll');
+ $('pageNavigation').style.display=S.mode==='page'?'flex':'none';
+}
+function setReaderMode(mode){
+ const prev=S.mode;
+ S.mode=mode;writeStore('ql5_settings',S);setModeUI();
+ if(mode==='page'){
+  if(prev==='scroll'&&scrollData){
+   pageOfVerse(scrollData.n,1).then(p=>loadPage(p)).catch(()=>loadPage(currentPage));
+  }else loadPage(currentPage);
+ }else loadSurahScroll(currentSurah);
+}
+async function openSurah(n){
+ currentSurah=n;
+ openPage('reader');setModeUI();
+ $('readerTitle').textContent=surahMs(n);
+ if(S.mode==='scroll'){loadSurahScroll(n);return;}
+ $('readerContent').innerHTML='<div class="empty">Memuatkan...</div>';
+ try{const p=await pageOfVerse(n,1);loadPage(p);}
+ catch(e){$('readerContent').innerHTML='<div class="notice">Surah tidak dapat dibuka. Semak internet dan cuba semula.</div>';}
+}
+function continueReading(){
+ openPage('reader');setModeUI();
+ if(S.mode==='page')loadPage(lastPage);else loadSurahScroll(currentSurah);
+}
+async function showPageMode(page,focusKey){
+ S.mode='page';writeStore('ql5_settings',S);
+ openPage('reader');setModeUI();
+ await loadPage(page,focusKey);
+}
+async function goToVerse(s,a){
+ if(!validVerse(s,a)){toast('Ayat tidak sah.');return;}
+ try{const p=await pageOfVerse(s,a);await showPageMode(p,s+':'+a);}
+ catch(e){toast('Ayat tidak dapat dibuka. Semak internet.');}
+}
+async function openJuz(n){
+ try{
+  toast('Membuka juzuk '+n+'...');
+  const j=await jget(`${CLOUD}/juz/${n}/quran-uthmani?offset=0&limit=1`);
+  const a=j.data.ayahs[0];
+  await showPageMode(a.page,a.surah.number+':'+a.numberInSurah);
+ }catch(e){toast('Juzuk tidak dapat dibuka.');}
+}
+function openGoSheet(){
+ let jo='';for(let n=1;n<=30;n++)jo+=`<option value="${n}">Juzuk ${n}</option>`;
+ openSheet(`<h3>🧭 Pergi ke</h3>
+ <label class="lbl">Halaman (1–604)</label>
+ <div class="range-row"><input id="goPage" type="number" min="1" max="604" value="${currentPage}"><button class="action" onclick="goPageUI()">Pergi</button></div>
+ <label class="lbl">Surah dan ayat</label>
+ <div class="range-row"><select id="goS">${surahOptions(currentSurah)}</select><input id="goA" type="number" min="1" value="1"><button class="action" onclick="goVerseUI()">Pergi</button></div>
+ <label class="lbl">Juzuk</label>
+ <div class="range-row"><select id="goJ">${jo}</select><button class="action" onclick="goJuzUI()">Pergi</button></div>`);
+}
+function surahOptions(sel){let h='';for(let n=1;n<=114;n++)h+=`<option value="${n}"${n===sel?' selected':''}>${n}. ${esc(surahMs(n))}</option>`;return h;}
+function goPageUI(){const p=parseInt($('goPage').value);if(!(p>=1&&p<=604)){toast('Halaman mesti antara 1 dan 604.');return;}closeSheet();showPageMode(p);}
+function goVerseUI(){const s=+$('goS').value,a=parseInt($('goA').value);if(!validVerse(s,a)){toast('Nombor ayat tidak sah.');return;}closeSheet();goToVerse(s,a);}
+function goJuzUI(){const n=+$('goJ').value;closeSheet();openJuz(n);}
+
+/* ===== Carian ===== */
+async function doSearch(){
+ const q=$('searchInput').value.trim();
+ const out=$('searchResults');
+ const ref=q.match(/^(\d{1,3})\s*[:.]\s*(\d{1,3})$/);
+ if(ref){goToVerse(+ref[1],+ref[2]);return;}
+ if(q.length<3){out.innerHTML='<div class="empty">Masukkan sekurang-kurangnya 3 huruf.</div>';return;}
+ out.innerHTML='<div class="empty">Mencari...</div>';
+ try{
+  const j=await jget(`${CLOUD}/search/${encodeURIComponent(q)}/all/${S.trEd}`);
+  const ms=(j.data&&j.data.matches)||[];
+  if(!ms.length){out.innerHTML='<div class="empty">Tiada hasil.</div>';return;}
+  out.innerHTML=`<p class="sub">${j.data.count||ms.length} hasil${ms.length>40?' (40 teratas)':''}</p>`+ms.slice(0,40).map(m=>`<div class="coll-item" onclick="goToVerse(${m.surah.number},${m.numberInSurah})"><div class="coll-top"><b>${esc(surahMs(m.surah.number))} ${m.surah.number}:${m.numberInSurah}</b></div><div class="ayah-ms" style="margin:0">${esc(m.text)}</div></div>`).join('');
+ }catch(e){
+  out.innerHTML=String(e.message).includes('404')?'<div class="empty">Tiada hasil.</div>':'<div class="notice">Carian gagal. Semak sambungan internet.</div>';
+ }
+}
+
+/* ===== Ketik ayat ===== */
+function openVerseSheet(key,draft){
+ const v=reg.get(key);if(!v)return;
+ sheetKey=key;markSelected(key);
+ const bm=bmSet.has(key),hl=highlights[key],nt=notes[key];
+ const tr=v.tr||(curTr&&curTr.get(key))||'';
+ const noteVal=(draft!==undefined&&draft!==null)?draft:(nt?nt.text:'');
+ openSheet(`<h3>${esc(surahMs(v.s))} • ${v.s}:${v.a}</h3>
+ <div class="sh-ar">${esc(v.ar)}</div>
+ ${tr?`<div class="sh-tr">${esc(tr)}</div>`:''}
+ <div class="act-grid">
+  <button class="act" onclick="playVerse('${key}')">▶ Mainkan ayat</button>
+  <button class="act" onclick="playToEndOfSurah('${key}')">▶ Hingga hujung surah</button>
+  <button class="act" onclick="toggleBookmark('${key}')">${bm?'🔖 Buang penanda':'🔖 Tanda ayat'}</button>
+  <button class="act" onclick="toggleDone('${key}')">${doneSet.has(key)?'✓ Selesai (batal)':'✓ Tandakan selesai'}</button>
+  <button class="act" onclick="copyVerse('${key}')">📋 Salin</button>
+ </div>
+ <span class="sh-label">🖍 Sorot</span>
+ <div class="color-row">${['y','g','b','p'].map(c=>`<button class="dot dot-${c}${hl&&hl.c===c?' on':''}" onclick="setHighlight('${key}','${c}')"></button>`).join('')}<button class="secondary" onclick="setHighlight('${key}',null)">Buang</button></div>
+ <span class="sh-label">📝 Nota</span>
+ <textarea id="noteText" rows="3" placeholder="Tulis nota anda...">${esc(noteVal)}</textarea>
+ <button class="action" onclick="saveNote('${key}')">Simpan nota</button>
+ ${nt?`<button class="secondary" onclick="deleteNote('${key}')">Padam nota</button>`:''}`);
+}
+function afterChange(key){
+ renderCurrent();
+ if($('koleksi').classList.contains('active'))renderKoleksi();
+ if(sheetKey===key){const d=$('noteText')?$('noteText').value:null;openVerseSheet(key,d);}
+}
+function toggleBookmark(key){
+ const v=reg.get(key);if(!v)return;
+ const i=bookmarks.findIndex(b=>b.key===key);
+ if(i>=0){bookmarks.splice(i,1);toast('Penanda dibuang');}
+ else{bookmarks.unshift({key,g:v.g,s:v.s,a:v.a,page:v.page,ar:snip(v.ar),t:Date.now()});toast('Penanda ditambah');}
+ writeStore('ql5_bookmarks',bookmarks);bmSet=new Set(bookmarks.map(b=>b.key));
+ afterChange(key);
+}
+function setHighlight(key,c){
+ const v=reg.get(key);if(!v)return;
+ if(!c)delete highlights[key];
+ else highlights[key]={key,c,g:v.g,s:v.s,a:v.a,page:v.page,ar:snip(v.ar),t:Date.now()};
+ writeStore('ql5_highlights',highlights);
+ afterChange(key);
+}
+function saveNote(key){
+ const v=reg.get(key);if(!v)return;
+ const text=($('noteText').value||'').trim();
+ if(!text){deleteNote(key);return;}
+ notes[key]={key,text,g:v.g,s:v.s,a:v.a,page:v.page,ar:snip(v.ar),t:Date.now()};
+ writeStore('ql5_notes',notes);toast('Nota disimpan');
+ afterChange(key);
+}
+function deleteNote(key){
+ delete notes[key];writeStore('ql5_notes',notes);
+ if($('noteText'))$('noteText').value='';
+ toast('Nota dipadam');afterChange(key);
+}
+function toggleDone(key){
+ if(doneSet.has(key))doneSet.delete(key);else doneSet.add(key);
+ completed=[...doneSet];writeStore('ql41_completed',completed);
+ updateProgress();afterChange(key);
+}
+async function copyVerse(key){
+ const v=reg.get(key);if(!v)return;
+ const tr=v.tr||(curTr&&curTr.get(key))||'';
+ const txt=`${v.ar} ﴿${toAr(v.a)}﴾\n${tr}\n— ${surahMs(v.s)} ${v.s}:${v.a}`;
+ try{await navigator.clipboard.writeText(txt);toast('Disalin');}
+ catch(e){
+  const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast('Disalin');}catch(e2){toast('Tidak dapat menyalin.');}
+  ta.remove();
+ }
+}
+
+/* ===== Penanda & nota ===== */
+let collTab='bm';
+function setCollTab(t){collTab=t;renderKoleksi();}
+function renderKoleksi(){
+ document.querySelectorAll('#collSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===collTab));
+ let items=[];
+ if(collTab==='bm')items=bookmarks.slice();
+ if(collTab==='nt')items=Object.values(notes).sort((x,y)=>y.t-x.t);
+ if(collTab==='hl')items=Object.values(highlights).sort((x,y)=>y.t-x.t);
+ if(!items.length){$('collList').innerHTML='<div class="empty">Belum ada '+(collTab==='bm'?'penanda':collTab==='nt'?'nota':'sorotan')+'. Ketik mana-mana ayat semasa membaca.</div>';return;}
+ $('collList').innerHTML=items.map(it=>`<div class="coll-item" onclick="goToVerse(${it.s},${it.a})">
+  <button class="coll-del" onclick="removeColl(event,'${collTab}','${it.key}')">✕</button>
+  <div class="coll-top"><b>${esc(surahMs(it.s))} ${it.s}:${it.a}</b><small>Halaman ${it.page}</small></div>
+  <div class="coll-ar">${esc(it.ar)}</div>
+  ${collTab==='nt'?`<div class="coll-note">${esc(it.text)}</div>`:''}
+  ${collTab==='hl'?`<span class="dot-mini dot-${it.c}"></span>`:''}
+ </div>`).join('');
+}
+function removeColl(ev,tab,key){
+ ev.stopPropagation();
+ if(tab==='bm'){bookmarks=bookmarks.filter(b=>b.key!==key);writeStore('ql5_bookmarks',bookmarks);bmSet=new Set(bookmarks.map(b=>b.key));}
+ if(tab==='nt'){delete notes[key];writeStore('ql5_notes',notes);}
+ if(tab==='hl'){delete highlights[key];writeStore('ql5_highlights',highlights);}
+ renderKoleksi();
+}
+
+/* ===== Audio ===== */
+const audio=new Audio();audio.preload='auto';
+const pre=new Audio();pre.preload='auto';
+let Q={list:[],idx:0,each:0,range:0,br:0,on:false};
+let playingG=0;
+const curRec=()=>Q.rec||AU.reciter;
+const curSpeed=()=>Q.speed||AU.speed;
+const eachRepN=()=>Q.once?1:AU.eachRep;
+const rangeRepN=()=>Q.once?1:AU.rangeRep;
+const audioUrl=(g,br)=>`${AUDIO_CDN}${BITRATES[br]}/${curRec()}/${g}.mp3`;
+const reciterName=()=>(RECITERS.find(r=>r[0]===curRec())||[,''])[1];
+function startQueue(list,startIdx,opts){
+ if(!list.length)return;
+ Q={list,idx:startIdx||0,each:0,range:0,br:0,on:true,rec:opts&&opts.rec,speed:opts&&opts.speed,once:!!(opts&&opts.once)};
+ document.body.classList.add('has-player');
+ playCurrent();
+}
+function playCurrent(){
+ const g=Q.list[Q.idx];playingG=g;
+ audio.src=audioUrl(g,Q.br);
+ audio.defaultPlaybackRate=curSpeed();audio.playbackRate=curSpeed();
+ const p=audio.play();
+ if(p&&p.catch)p.catch(err=>{if(err&&err.name!=='AbortError')toast('Ketik butang main untuk memulakan audio.');});
+ const ng=Q.list[Q.idx+1];if(ng&&eachRepN()<=1){try{pre.src=audioUrl(ng,0);}catch(e){}}
+ updatePlayerUI();setMedia();focusPlaying(g);
+}
+audio.addEventListener('loadedmetadata',()=>{audio.playbackRate=curSpeed();});
+audio.addEventListener('ended',()=>{
+ if(!Q.on)return;
+ Q.each++;
+ if(Q.each<eachRepN()){playCurrent();return;}
+ Q.each=0;
+ if(Q.idx<Q.list.length-1){Q.idx++;Q.br=0;playCurrent();return;}
+ Q.range++;
+ if(rangeRepN()===0||Q.range<rangeRepN()){Q.idx=0;Q.br=0;playCurrent();}
+ else stopAudio();
+});
+audio.addEventListener('error',()=>{
+ if(!Q.on)return;
+ if(Q.br<BITRATES.length-1){Q.br++;playCurrent();}
+ else{toast('Audio tidak tersedia. Semak sambungan internet atau tukar qari.');stopAudio();}
+});
+audio.addEventListener('play',updatePlayerUI);
+audio.addEventListener('pause',updatePlayerUI);
+function togglePlay(){
+ if(!Q.on)return;
+ if(audio.paused)audio.play().catch(()=>{});else audio.pause();
+}
+function nextVerse(){if(!Q.on)return;Q.each=0;if(Q.idx<Q.list.length-1){Q.idx++;Q.br=0;playCurrent();}}
+function prevVerse(){if(!Q.on)return;Q.each=0;if(Q.idx>0)Q.idx--;Q.br=0;playCurrent();}
+function stopAudio(){
+ Q.on=false;
+ try{audio.pause();audio.removeAttribute('src');audio.load();}catch(e){}
+ playingG=0;document.body.classList.remove('has-player');paintPlaying(0);
+}
+function updatePlayerUI(){
+ if(!Q.on)return;
+ const g=Q.list[Q.idx];if(!g)return;
+ const {s,a}=fromGlobal(g);
+ $('plTitle').textContent=`${surahMs(s)} • ${s}:${a}`;
+ $('plSub').textContent=`${reciterName()} • ${curSpeed()}× • ${Q.idx+1}/${Q.list.length}`;
+ $('plPlay').textContent=audio.paused?'▶':'⏸';
+}
+function setMedia(){
+ try{
+  if(!('mediaSession' in navigator)||typeof MediaMetadata==='undefined')return;
+  const {s,a}=fromGlobal(Q.list[Q.idx]);
+  navigator.mediaSession.metadata=new MediaMetadata({title:`${surahMs(s)} ${s}:${a}`,artist:reciterName(),album:'Quran Learning'});
+  navigator.mediaSession.setActionHandler('play',()=>audio.play());
+  navigator.mediaSession.setActionHandler('pause',()=>audio.pause());
+  navigator.mediaSession.setActionHandler('nexttrack',nextVerse);
+  navigator.mediaSession.setActionHandler('previoustrack',prevVerse);
+ }catch(e){}
+}
+function paintPlaying(g){
+ const root=$('readerContent');
+ root.querySelectorAll('.playing').forEach(e=>e.classList.remove('playing'));
+ const rp=root.querySelector('.reader-page');if(rp)rp.classList.toggle('is-playing',!!g);
+ root.classList.toggle('has-playing',!!g);
+ if(g)root.querySelectorAll(`[data-g="${g}"]`).forEach(e=>e.classList.add('playing'));
+ const hs=$('hafSession');
+ hs.querySelectorAll('.playing').forEach(e=>e.classList.remove('playing'));
+ if(g)hs.querySelectorAll(`[data-g="${g}"]`).forEach(e=>e.classList.add('playing'));
+}
+function revealPlaying(g){
+ if(!$('reader').classList.contains('active'))return;
+ const els=[...document.querySelectorAll(`#readerContent [data-g="${g}"]`)];
+ if(!els.length)return;
+ const target=(S.mode==='page'&&S.showTr&&els.find(e=>e.classList.contains('tr-item')))||els[0];
+ const r=target.getBoundingClientRect();
+ if(r.top<90||r.bottom>window.innerHeight-170)target.scrollIntoView({block:'center',behavior:'smooth'});
+}
+async function focusPlaying(g){
+ if(!$('reader').classList.contains('active')){if(Q.on&&playingG===g)paintPlaying(g);return;}
+ if(S.mode==='page'){
+  if(!document.querySelector(`#readerContent .w[data-g="${g}"]`)){
+   try{const p=await pageOfGlobal(g);if(Q.on&&playingG===g)await loadPage(p,null,true);}catch(e){}
+  }
+ }else if(scrollData&&!document.querySelector(`#readerContent [data-g="${g}"]`)){
+  const {s}=fromGlobal(g);
+  try{if(Q.on&&playingG===g)await loadSurahScroll(s);}catch(e){}
+ }
+ if(Q.on&&playingG===g){paintPlaying(g);revealPlaying(g);}
+}
+function playVerse(key){
+ const v=reg.get(key);if(!v)return;
+ closeSheet();startQueue([v.g],0);
+}
+function playToEndOfSurah(key){
+ const v=reg.get(key);if(!v)return;
+ const list=[];for(let g=v.g;g<=toGlobal(v.s,AYAH_COUNTS[v.s-1]);g++)list.push(g);
+ closeSheet();startQueue(list,0);
+}
+function setAudio(k,v){
+ AU[k]=v;writeStore('ql5_audio',AU);
+ if(k==='speed'){audio.defaultPlaybackRate=curSpeed();audio.playbackRate=curSpeed();}
+ if(k==='reciter'&&Q.on&&!Q.rec){Q.br=0;playCurrent();}
+ updatePlayerUI();
+}
+function openAudioSheet(){
+ let s1=currentSurah,a1=1,s2=currentSurah,a2=AYAH_COUNTS[currentSurah-1];
+ if(curModel&&curModel.verses.length){const f=curModel.verses[0],l=curModel.verses[curModel.verses.length-1];s1=f.s;a1=f.a;s2=l.s;a2=l.a;}
+ const opt=(arr,cur,fmt)=>arr.map(x=>`<option value="${x}"${x===cur?' selected':''}>${fmt?fmt(x):x}</option>`).join('');
+ openSheet(`<h3>🎧 Tetapan audio</h3>
+ <label class="lbl">Qari</label>
+ <select onchange="setAudio('reciter',this.value)">${RECITERS.map(r=>`<option value="${r[0]}"${AU.reciter===r[0]?' selected':''}>${esc(r[1])}</option>`).join('')}</select>
+ <label class="lbl">Kelajuan</label>
+ <select onchange="setAudio('speed',+this.value)">${opt([0.5,0.75,0.9,1,1.1,1.25,1.5,2],AU.speed,x=>x+'×')}</select>
+ <label class="lbl">Ulang setiap ayat</label>
+ <select onchange="setAudio('eachRep',+this.value)">${opt([1,2,3,5,10],AU.eachRep,x=>x+'×')}</select>
+ <label class="lbl">Ulang julat</label>
+ <select onchange="setAudio('rangeRep',+this.value)">${opt([1,2,3,5,10,0],AU.rangeRep,x=>x===0?'Tanpa had':x+'×')}</select>
+ <label class="lbl">Julat bacaan: dari</label>
+ <div class="range-row"><select id="rS1">${surahOptions(s1)}</select><input id="rA1" type="number" min="1" value="${a1}"></div>
+ <label class="lbl">hingga</label>
+ <div class="range-row"><select id="rS2">${surahOptions(s2)}</select><input id="rA2" type="number" min="1" value="${a2}"></div>
+ <button class="action" onclick="playRangeFromUI()">▶ Mainkan julat</button>`);
+}
+function playRangeFromUI(){
+ const s1=+$('rS1').value,a1=parseInt($('rA1').value),s2=+$('rS2').value,a2=parseInt($('rA2').value);
+ if(!validVerse(s1,a1)||!validVerse(s2,a2)){toast('Nombor ayat tidak sah.');return;}
+ const g1=toGlobal(s1,a1),g2=toGlobal(s2,a2);
+ if(g2<g1){toast('Ayat akhir mesti selepas ayat mula.');return;}
+ const list=[];for(let g=g1;g<=g2;g++)list.push(g);
+ closeSheet();startQueue(list,0);
+}
+
+/* ===== Kemajuan, hafazan, profil ===== */
+function updateProgress(){
+ const n=completed.length;
+ $('progressText').textContent=n+' ayat';
+ $('progressBar').style.width=Math.min(100,n/6236*100)+'%';
+ const pr=pagesReadCount();
+ $('pgText').textContent=pr+' / 604 halaman';
+ $('pgBar').style.width=(pr/604*100)+'%';
+ $('pgSub').textContent='Hari ini: '+(readLog[dayStr()]||0)+' halaman • 🔥 '+streakOf(readLog)+' hari berturut-turut';
+ if($('progres').classList.contains('active'))renderProgress();
+}
+function addHafazan(){
+ const name=$('hafSurah').value.trim();
+ const ayat=$('hafAyat').value.trim();
+ if(!name||!ayat){alert('Sila isi nama surah dan ayat/halaman.');return;}
+ hafazan.push({name,ayat,status:$('hafStatus').value});
+ writeStore('ql41_hafazan',hafazan);
+ $('hafSurah').value='';$('hafAyat').value='';
+ renderHafazan();
+}
+function renderLegacyHaf(){
+ $('hafazanList').innerHTML=hafazan.length?
+ hafazan.map((h,i)=>`
+  <div class="list-row">
+   <b>${esc(h.name)}</b><br>${esc(h.ayat)}<br>
+   <small>${esc(h.status)}</small><br>
+   <button class="secondary" onclick="deleteHafazan(${i})">Padam</button>
+  </div>`).join(''):'<div class="empty">Belum ada rekod hafazan.</div>';
+}
+function deleteHafazan(i){
+ if(!confirm('Padam rekod ini?'))return;
+ hafazan.splice(i,1);writeStore('ql41_hafazan',hafazan);renderHafazan();
+}
+function saveProfile(){
+ const name=$('profileName').value.trim();
+ if(!name)return alert('Masukkan nama.');
+ profile.name=name;writeStore('ql41_profile',profile);
+ $('headerAvatar').textContent=name.slice(0,2).toUpperCase();
+ alert('Profil disimpan pada peranti ini.');
+ renderProfile();
+}
+function renderProfile(){
+ $('profileName').value=profile.name==='SA'?'':profile.name;
+ $('profileProgress').textContent=completed.length+' ayat ditandakan selesai • '+pagesReadCount()+' halaman dibaca.';
+ $('profileHafazan').textContent=hafItems.length+' hafazan • '+hafazan.length+' catatan manual.';
+ $('profileColl').textContent=bookmarks.length+' penanda, '+Object.keys(notes).length+' nota, '+Object.keys(highlights).length+' sorotan.';
+}
+
+/* ===== Fon halaman mushaf (QCF) ===== */
+const QFONT='https://verses.quran.foundation/fonts/quran/hafs/v1/woff2/';
+const cleanGlyph=c=>{c=String(c||'');return /[<>]/.test(c)?'':c;};
+const fontState=new Map();let fontFails=0;
+function loadPageFont(page){
+ if(fontState.has(page))return fontState.get(page);
+ const p=(async()=>{
+  if(fontFails>=2||typeof FontFace==='undefined'||!document.fonts)return false;
+  try{
+   const ff=new FontFace('p'+page+'-v1',`url('${QFONT}p${page}.woff2') format('woff2')`);
+   ff.display='block';
+   await Promise.race([ff.load(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),12000))]);
+   document.fonts.add(ff);
+   return true;
+  }catch(e){fontFails++;fontState.delete(page);return false;}
+ })();
+ fontState.set(page,p);
+ return p;
+}
+
+/* ===== Penjejakan bacaan ===== */
+const JUZ_START=[1,22,42,62,82,102,122,142,162,182,202,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
+let pagesRead=readStore('ql5_pagesread',{});
+let readLog=readStore('ql5_readlog',{});
+let readTimer=null;
+const pad2=n=>String(n).padStart(2,'0');
+const dayStr=t=>{const d=new Date(t===undefined?Date.now():t);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());};
+const sod=t=>{const d=new Date(t===undefined?Date.now():t);return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();};
+const addDays=(t,n)=>{const d=new Date(t);return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n).getTime();};
+function streakOf(log){
+ let n=0,t=sod();
+ if(!(log[dayStr(t)]>0))t=addDays(t,-1);
+ while(log[dayStr(t)]>0){n++;t=addDays(t,-1);}
+ return n;
+}
+const pagesReadCount=()=>Object.keys(pagesRead).length;
+function juzRange(n){return [JUZ_START[n-1],n<30?JUZ_START[n]-1:604];}
+function saveRead(){writeStore('ql5_pagesread',pagesRead);writeStore('ql5_readlog',readLog);}
+function markPageRead(p,quiet){
+ if(!(p>=1&&p<=604)||pagesRead[p])return;
+ pagesRead[p]=Date.now();
+ const d=dayStr();readLog[d]=(readLog[d]||0)+1;
+ saveRead();updateProgress();refreshReadRow();
+ if(!quiet)toast('Halaman '+p+' ditandakan sudah dibaca');
+}
+function unmarkPageRead(p){
+ if(!pagesRead[p])return;
+ const d=dayStr(pagesRead[p]);
+ delete pagesRead[p];
+ if(readLog[d]>0)readLog[d]--;
+ saveRead();updateProgress();refreshReadRow();
+}
+function toggleRead(p){if(pagesRead[p])unmarkPageRead(p);else markPageRead(p);}
+function refreshReadRow(){
+ const b=$('readBtn'),l=$('readLabel');
+ if(!b||!l)return;
+ const r=!!pagesRead[currentPage];
+ l.textContent=r?'✓ Halaman ini sudah dibaca':'Halaman ini belum ditandakan dibaca';
+ b.textContent=r?'Batal':'Tandakan dibaca';
+}
+function scheduleRead(page){
+ clearTimeout(readTimer);
+ if(pagesRead[page])return;
+ readTimer=setTimeout(()=>{
+  if(currentPage===page&&S.mode==='page'&&$('reader').classList.contains('active')&&document.visibilityState==='visible')markPageRead(page);
+ },12000);
+}
+function renderProgress(){
+ const pr=pagesReadCount(),pct=(pr/604*100).toFixed(1);
+ $('progSummary').innerHTML=`<div style="font-size:30px;font-weight:800;color:var(--accent)">${pct}%</div><div class="sub">${pr} daripada 604 halaman sudah dibaca</div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><div class="sub">Hari ini: ${readLog[dayStr()]||0} halaman • 🔥 ${streakOf(readLog)} hari berturut-turut${pr>=604?' • Alhamdulillah, khatam!':''}</div>`;
+ let jh='';
+ for(let n=1;n<=30;n++){
+  const [a,b]=juzRange(n);let c=0;
+  for(let p=a;p<=b;p++)if(pagesRead[p])c++;
+  const pc=Math.round(c/(b-a+1)*100);
+  jh+=`<button class="pj" style="--pc:${pc}%" onclick="showPageMode(${a})"><b>${n}</b><small>${pc}%</small></button>`;
+ }
+ $('progJuz').innerHTML=jh;
+ let mh='';
+ for(let p=1;p<=604;p++)mh+=`<button class="pm${pagesRead[p]?' r':''}" title="Halaman ${p}" onclick="showPageMode(${p})"></button>`;
+ $('progMap').innerHTML=mh;
+}
+function resetReadProgress(){
+ if(!confirm('Set semula semua kemajuan bacaan halaman?'))return;
+ pagesRead={};readLog={};saveRead();updateProgress();renderProgress();
+}
+
+/* ===== Tajwid ===== */
+const TJ_REC='ar.husary';
+const TAJWID=[
+{g:'Nun Sakinah dan Tanwin',items:[
+ {n:'Izhar Halqi',ar:'إظهار حلقي',h:'ء ه ع ح غ خ',d:'Nun sakinah atau tanwin disebut jelas dan terang, tanpa dengung, apabila bertemu salah satu huruf halq (kerongkong).',ex:[{s:1,a:7,w:'أَنْعَمْتَ',t:'Nun sakinah bertemu ع.'}]},
+ {n:'Idgham Bighunnah',ar:'إدغام بغنة',h:'ي ن م و',d:'Nun sakinah atau tanwin dimasukkan ke dalam huruf selepasnya dengan dengung kira-kira 2 harakat. Hukum ini hanya berlaku apabila kedua-duanya berada pada perkataan yang berasingan; pada satu perkataan seperti الدُّنْيَا ia dibaca izhar.',ex:[{s:2,a:8,w:'مَنْ يَقُولُ',t:'Nun sakinah bertemu ي.'}]},
+ {n:'Idgham Bilaghunnah',ar:'إدغام بلا غنة',h:'ل ر',d:'Nun sakinah atau tanwin dimasukkan ke dalam ل atau ر tanpa dengung.',ex:[{s:2,a:5,w:'مِنْ رَبِّهِمْ',t:'Nun sakinah bertemu ر.'}]},
+ {n:'Iqlab',ar:'إقلاب',h:'ب',d:'Nun sakinah atau tanwin ditukar bunyinya menjadi mim yang disembunyikan di bibir dengan dengung apabila bertemu ب.',ex:[{s:2,a:27,w:'مِنْ بَعْدِ',t:'Nun sakinah bertemu ب, dibunyikan seperti mim.'}]},
+ {n:"Ikhfa' Haqiqi",ar:'إخفاء حقيقي',h:'ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك',d:'Nun sakinah atau tanwin disebut samar, antara izhar dan idgham, dengan dengung. Hujung lidah tidak menyentuh makhraj nun.',ex:[{s:2,a:4,w:'مِنْ قَبْلِكَ',t:'Nun sakinah bertemu ق.'}]}
+]},
+{g:'Mim Sakinah dan Ghunnah',items:[
+ {n:"Ikhfa' Syafawi",ar:'إخفاء شفوي',h:'ب',d:'Mim sakinah disebut samar di bibir dengan dengung apabila bertemu ب.',ex:[{s:105,a:4,w:'تَرْمِيهِم بِحِجَارَةٍ',t:'Mim sakinah bertemu ب.'}]},
+ {n:'Idgham Mimi',ar:'إدغام مثلين صغير',h:'م',d:'Mim sakinah dimasukkan ke dalam mim selepasnya dengan dengung 2 harakat.',ex:[{s:5,a:9,w:'لَهُم مَّغْفِرَةٌ',t:'Mim sakinah bertemu م.'}]},
+ {n:'Izhar Syafawi',ar:'إظهار شفوي',h:'selain ب dan م',d:'Mim sakinah disebut jelas tanpa dengung apabila bertemu huruf selain ب dan م. Berhati-hati apabila bertemu و atau ف supaya tidak disamarkan.',ex:[{s:2,a:25,w:'وَهُمْ فِيهَا',t:'Mim sakinah bertemu ف.'}]},
+ {n:'Ghunnah (Nun dan Mim Bersabdu)',ar:'غنة',h:'نّ مّ',d:'Nun atau mim yang bersabdu wajib didengungkan kira-kira 2 harakat.',ex:[{s:114,a:1,w:'النَّاسِ',t:'Nun bersabdu.'},{s:102,a:4,w:'ثُمَّ',t:'Mim bersabdu.'}]}
+]},
+{g:'Hukum Mad',items:[
+ {n:'Mad Asli (Thabii)',ar:'مد أصلي',h:'ا و ي',d:'Pemanjangan 2 harakat pada huruf mad (alif selepas fathah, waw selepas dhammah, ya selepas kasrah) yang tidak diikuti hamzah atau sukun.',ex:[{s:1,a:4,w:'مَالِكِ',t:'Alif selepas fathah.'}]},
+ {n:'Mad Wajib Muttasil',ar:'مد واجب متصل',h:'',d:'Huruf mad bertemu hamzah dalam satu perkataan. Wajib dipanjangkan 4 atau 5 harakat.',ex:[{s:110,a:1,w:'جَاءَ',t:'Alif mad bertemu hamzah dalam satu perkataan.'}]},
+ {n:'Mad Jaiz Munfasil',ar:'مد جائز منفصل',h:'',d:'Huruf mad di hujung satu perkataan dan hamzah di awal perkataan seterusnya. Harus dipanjangkan; dalam riwayat Hafs lazimnya 4 atau 5 harakat mengikut bacaan guru.',ex:[{s:108,a:1,w:'إِنَّا أَعْطَيْنَاكَ',t:'Alif mad di hujung perkataan, hamzah di awal perkataan seterusnya.'}]},
+ {n:'Mad Lazim Kilmi Muthaqqal',ar:'مد لازم كلمي مثقل',h:'',d:'Huruf mad diikuti huruf bersabdu dalam satu perkataan. Dipanjangkan 6 harakat.',ex:[{s:1,a:7,w:'الضَّالِّينَ',t:'Alif mad diikuti lam bersabdu.'}]},
+ {n:"Mad 'Arid Lissukun",ar:'مد عارض للسكون',h:'',d:'Huruf mad diikuti huruf yang disukunkan kerana berhenti (waqaf). Boleh dipanjangkan 2, 4 atau 6 harakat. Hukum ini hanya berlaku semasa waqaf.',ex:[{s:1,a:3,w:'الرَّحِيمِ',t:'Ya mad sebelum huruf akhir yang disukunkan ketika berhenti.'}]},
+ {n:'Mad Liin',ar:'مد لين',h:'و ي',d:'Waw atau ya sukun didahului huruf berbaris fathah, diikuti huruf yang disukunkan kerana waqaf. Boleh dipanjangkan 2, 4 atau 6 harakat.',ex:[{s:106,a:1,w:'قُرَيْشٍ',t:'Ya sukun selepas fathah ketika berhenti.'}]}
+]},
+{g:'Hukum Lain',items:[
+ {n:'Qalqalah',ar:'قلقلة',h:'ق ط ب ج د',d:'Pantulan bunyi yang jelas pada huruf qalqalah apabila bersukun. Pantulan lebih kuat apabila berhenti pada huruf itu (qalqalah kubra).',ex:[{s:112,a:1,w:'أَحَدٌ',t:'Dal ketika berhenti (kubra).'},{s:113,a:1,w:'الْفَلَقِ',t:'Qaf ketika berhenti (kubra).'}]},
+ {n:'Lam Lafzul Jalalah',ar:'لام الجلالة',h:'',d:'Lam pada lafaz اللَّه dibaca tebal (tafkhim) selepas fathah atau dhammah, dan nipis (tarqiq) selepas kasrah.',ex:[{s:112,a:1,w:'هُوَ اللَّهُ',t:'Selepas dhammah, dibaca tebal.'},{s:1,a:1,w:'بِسْمِ اللَّهِ',t:'Selepas kasrah, dibaca nipis.'}]}
+]}
+];
+const optsHtml=(arr,cur,fmt)=>arr.map(x=>`<option value="${x}"${x===cur?' selected':''}>${fmt?fmt(x):x}</option>`).join('');
+async function fillVerse(id,s,a){
+ try{
+  const j=await jget(`${CLOUD}/ayah/${toGlobal(s,a)}/quran-uthmani`);
+  let t=j.data.text;if(a===1&&s!==1&&s!==9)t=stripBasmalah(t);
+  const el=$(id);if(el)el.textContent=t;
+ }catch(e){}
+}
+function exBlock(e,i,tag){
+ return `<div class="card"><div class="coll-top"><b>${esc(surahMs(e.s))} ${e.s}:${e.a}</b></div>
+ <div class="tj-word">${esc(e.w)}</div>
+ ${e.t?`<div class="sub" style="text-align:center">${esc(e.t)}</div>`:''}
+ <div class="sh-ar" id="${tag}-${i}" style="max-height:none;font-size:20px;margin:8px 0"></div>
+ <button class="action" onclick="playEx(${e.s},${e.a},1)">▶ Dengar ayat</button>
+ <button class="action" onclick="playEx(${e.s},${e.a},0.75)">🐢 Perlahan</button>
+ <button class="secondary" onclick="goToVerse(${e.s},${e.a})">📖 Buka ayat</button></div>`;
+}
+function playEx(s,a,speed){
+ if(!validVerse(s,a))return;
+ startQueue([toGlobal(s,a)],0,{rec:TJ_REC,speed,once:true});
+}
+function renderTajwid(){
+ $('tajwidDetail').style.display='none';$('tajwidList').style.display='block';
+ $('tajwidList').innerHTML=TAJWID.map((grp,gi)=>`<div class="card"><h3>${esc(grp.g)}</h3>${grp.items.map((it,ii)=>`<div class="tj-row" onclick="openTajwid(${gi},${ii})"><div><b>${esc(it.n)}</b>${it.h?`<small>${esc(it.h)}</small>`:''}</div><span class="tj-ar">${esc(it.ar)}</span></div>`).join('')}</div>`).join('');
+}
+function openTajwid(gi,ii){
+ const it=TAJWID[gi].items[ii];
+ $('tajwidList').style.display='none';
+ const d=$('tajwidDetail');d.style.display='block';
+ d.innerHTML=`<button class="back" onclick="renderTajwid()">← Senarai hukum</button>
+ <div class="card" style="margin-top:12px"><h3>${esc(it.n)} <span class="tj-ar">${esc(it.ar)}</span></h3>
+ ${it.h?`<div class="tj-huruf">${esc(it.h)}</div>`:''}
+ <p class="sub">${esc(it.d)}</p></div>
+ <h3 class="sec-h">Contoh dan audio</h3>`+it.ex.map((e,i)=>exBlock(e,i,'tjv')).join('');
+ it.ex.forEach((e,i)=>fillVerse('tjv-'+i,e.s,e.a));
+ window.scrollTo(0,0);
+}
+
+/* ===== Makhraj ===== */
+const LETTER_AUDIO={}; /* Tiada fail audio rekaan/placeholder. Pautan carian video dibuka secara berasingan. */
+const MK_AREAS=[
+{n:'Al-Jauf (الجوف)',d:'Rongga mulut dan kerongkong. Tempat keluar huruf mad. Bunyi mengalir tanpa menyentuh titik tertentu.',L:[
+ {c:'ا',n:'Alif Mad',p:'Alif mad ialah alif sukun selepas huruf berbaris fathah.',t:'Buka mulut dan biarkan udara mengalir tanpa menyentuh mana-mana makhraj. Panjangkan 2 harakat.',e:{s:1,a:4,w:'مَالِكِ'}},
+ {c:'و',n:'Waw Mad',p:'Waw mad ialah waw sukun selepas huruf berbaris dhammah.',t:'Bundarkan bibir sedikit tanpa menutupnya; bunyi mengalir 2 harakat.',e:{s:2,a:8,w:'يَقُولُ'}},
+ {c:'ي',n:'Ya Mad',p:'Ya mad ialah ya sukun selepas huruf berbaris kasrah.',t:'Bunyi "ii" panjang; lidah tidak menyentuh lelangit.',e:{s:1,a:4,w:'الدِّينِ'}}
+]},
+{n:'Al-Halq (الحلق)',d:'Kerongkong, tiga bahagian: pangkal (paling dalam), tengah dan hujung (paling dekat dengan mulut).',L:[
+ {c:'ء',n:'Hamzah',p:'Aqsa al-halq: pangkal kerongkong, bahagian paling dalam.',t:'Hentikan udara sekejap di pangkal kerongkong. Jangan lemahkan hingga menjadi alif.',e:{s:1,a:7,w:'أَنْعَمْتَ'}},
+ {c:'ه',n:"Ha'",p:'Aqsa al-halq, bersama hamzah.',t:'Hembus udara lembut dari pangkal kerongkong; berbeza daripada ح yang lebih ke tengah dan bergesek.',e:{s:2,a:2,w:'هُدًى'}},
+ {c:'ع',n:"'Ain",p:'Wasat al-halq: tengah kerongkong.',t:'Sempitkan tengah kerongkong; suara bergetar dan jelas, bukan alif.',e:{s:1,a:2,w:'الْعَالَمِينَ'}},
+ {c:'ح',n:"Ha' (Hha)",p:'Wasat al-halq.',t:'Hembusan nipis bergesek di tengah kerongkong tanpa getaran suara.',e:{s:1,a:2,w:'الْحَمْدُ'}},
+ {c:'غ',n:'Ghain',p:'Adna al-halq: hujung kerongkong yang paling hampir dengan mulut.',t:'Bunyi seperti berkumur halus; tebal dan bersuara.',e:{s:1,a:7,w:'غَيْرِ'}},
+ {c:'خ',n:"Kha'",p:'Adna al-halq.',t:'Bunyi bergesek tebal di hujung kerongkong tanpa getaran suara.',e:{s:96,a:2,w:'خَلَقَ'}}
+]},
+{n:'Al-Lisan (اللسان)',d:'Lidah, sepuluh makhraj. Bermula dari pangkal lidah hingga hujung lidah.',L:[
+ {c:'ق',n:'Qaf',p:'Pangkal lidah paling belakang bertemu lelangit lembut di atasnya.',t:'Tebal dan kuat. Berbeza daripada ك yang lebih ke hadapan dan nipis.',e:{s:112,a:1,w:'قُلْ'}},
+ {c:'ك',n:'Kaf',p:'Pangkal lidah, sedikit ke hadapan daripada qaf, bertemu lelangit di atasnya.',t:'Nipis; letupan lebih ringan daripada ق.',e:{s:112,a:4,w:'كُفُوًا'}},
+ {c:'ج',n:'Jim',p:'Tengah lidah bertemu lelangit keras di atasnya (makhraj yang sama dengan ش dan ي).',t:'Letupan lembut yang disusuli bunyi bergesek.',e:{s:110,a:1,w:'جَاءَ'}},
+ {c:'ش',n:'Syin',p:'Tengah lidah bertemu lelangit keras (sama makhraj dengan ج dan ي).',t:'Desisan dengan tengah lidah; bunyi menyebar dalam mulut.',e:{s:113,a:2,w:'شَرِّ'}},
+ {c:'ي',n:"Ya' (konsonan)",p:'Tengah lidah bertemu lelangit keras (sama makhraj dengan ج dan ش).',t:'Tengah lidah naik hampir ke lelangit tanpa menutup rapat.',e:{s:1,a:4,w:'يَوْمِ'}},
+ {c:'ض',n:'Dhad',p:'Tepi lidah (kiri, kanan atau kedua-duanya) bertemu geraham atas.',t:'Huruf tebal dan paling sukar. Jangan jadikan ia ظ atau د.',e:{s:1,a:7,w:'الضَّالِّينَ'}},
+ {c:'ل',n:'Lam',p:'Tepi hujung lidah hingga hujungnya bertemu gusi gigi atas.',t:'Nipis, kecuali pada lafaz Allah selepas fathah atau dhammah.',e:{s:1,a:2,w:'لِلَّهِ'}},
+ {c:'ن',n:'Nun',p:'Hujung lidah bertemu gusi gigi seri atas, sedikit di bawah makhraj lam.',t:'Dengung keluar melalui hidung.',e:{s:1,a:5,w:'نَعْبُدُ'}},
+ {c:'ر',n:"Ra'",p:'Hujung lidah, agak ke belakang sedikit daripada nun, bertemu gusi atas.',t:'Hujung lidah bergetar ringan; jangan digulung berlebihan.',e:{s:1,a:2,w:'رَبِّ'}},
+ {c:'ط',n:"Tha' (Tho)",p:'Hujung lidah bertemu pangkal gigi seri atas (sama makhraj dengan د dan ت).',t:'Tebal dan kuat; terdapat qalqalah apabila sukun.',e:{s:1,a:6,w:'الصِّرَاطَ'}},
+ {c:'د',n:'Dal',p:'Hujung lidah bertemu pangkal gigi seri atas (sama makhraj dengan ط dan ت).',t:'Nipis; qalqalah apabila sukun.',e:{s:1,a:4,w:'الدِّينِ'}},
+ {c:'ت',n:"Ta'",p:'Hujung lidah bertemu pangkal gigi seri atas (sama makhraj dengan ط dan د).',t:'Nipis dan tidak bersuara.',e:{s:111,a:1,w:'تَبَّتْ'}},
+ {c:'ص',n:'Sad',p:'Hujung lidah hampir dengan gigi seri bawah, dengan ruang kecil untuk udara bergesek (sama makhraj dengan س dan ز).',t:'Tebal. Berbeza daripada س yang nipis.',e:{s:1,a:7,w:'صِرَاطَ'}},
+ {c:'س',n:'Sin',p:'Hujung lidah hampir dengan gigi seri bawah (sama makhraj dengan ص dan ز).',t:'Nipis dan tidak bersuara.',e:{s:114,a:4,w:'الْوَسْوَاسِ'}},
+ {c:'ز',n:'Zay',p:'Hujung lidah hampir dengan gigi seri bawah (sama makhraj dengan ص dan س).',t:'Nipis dan bersuara, seperti dengung lebah.',e:{s:99,a:1,w:'زُلْزِلَتِ'}},
+ {c:'ظ',n:"Zha'",p:'Hujung lidah bertemu hujung gigi seri atas (sama makhraj dengan ذ dan ث).',t:'Tebal; hujung lidah keluar sedikit di antara gigi.',e:{s:94,a:3,w:'ظَهْرَكَ'}},
+ {c:'ذ',n:'Dzal',p:'Hujung lidah bertemu hujung gigi seri atas (sama makhraj dengan ظ dan ث).',t:'Nipis dan bersuara.',e:{s:2,a:2,w:'ذَٰلِكَ'}},
+ {c:'ث',n:"Tsa'",p:'Hujung lidah bertemu hujung gigi seri atas (sama makhraj dengan ظ dan ذ).',t:'Nipis dan tidak bersuara.',e:{s:102,a:4,w:'ثُمَّ'}}
+]},
+{n:'Asy-Syafatan (الشفتان)',d:'Dua bibir, dua makhraj.',L:[
+ {c:'ف',n:"Fa'",p:'Perut bibir bawah bertemu hujung gigi seri atas.',t:'Jangan menggigit bibir terlalu kuat.',e:{s:2,a:2,w:'فِيهِ'}},
+ {c:'و',n:'Waw (konsonan)',p:'Dua bibir dibundarkan tanpa bertemu rapat.',t:'Bibir membulat, kemudian terbuka dengan lembut.',e:{s:1,a:7,w:'وَلَا'}},
+ {c:'ب',n:"Ba'",p:'Dua bibir bertemu rapat pada bahagian basah.',t:'Letupan lembut; qalqalah apabila sukun.',e:{s:1,a:1,w:'بِسْمِ'}},
+ {c:'م',n:'Mim',p:'Dua bibir bertemu pada bahagian kering (lebih ke luar daripada ba).',t:'Dengung keluar melalui hidung.',e:{s:1,a:4,w:'مَالِكِ'}}
+]},
+{n:'Al-Khaisyum (الخيشوم)',d:'Rongga hidung. Tempat keluar dengung (ghunnah).',L:[
+ {c:'نّ',n:'Ghunnah',p:'Rongga hidung. Dengung pada nun dan mim, terutama yang bersabdu.',t:'Dengung kira-kira 2 harakat; udara mengalir melalui hidung.',e:{s:114,a:1,w:'النَّاسِ'}}
+]}
+];
+function renderMakhraj(){
+ $('makhrajDetail').style.display='none';$('makhrajList').style.display='block';
+ $('makhrajList').innerHTML=MK_AREAS.map((ar,ai)=>`<div class="card"><h3>${esc(ar.n)}</h3><div class="sub">${esc(ar.d)}</div><div class="mk-letters">${ar.L.map((l,li)=>`<button class="mk-l" onclick="openMakhraj(${ai},${li})"><b>${esc(l.c)}</b><small>${esc(l.n)}</small></button>`).join('')}</div></div>`).join('');
+}
+function openMakhraj(ai,li){
+ const ar=MK_AREAS[ai],l=ar.L[li];
+ $('makhrajList').style.display='none';
+ const d=$('makhrajDetail');d.style.display='block';
+ d.innerHTML=`<button class="back" onclick="renderMakhraj()">← Senarai huruf</button>
+ <div class="card anatomy-card"><div class="anatomy-head"><div><small>PETA MAKHRAJ</small><h3>Kawasan sebutan</h3><p class="sub">Ilustrasi pendidikan ringkas. Kedudukan sebenar perlu dipelajari melalui talaqqi.</p></div><span class="anatomy-tag">${esc(ar.n)}</span></div><svg viewBox="0 0 520 300" role="img" aria-label="Ilustrasi sisi kepala dan kawasan artikulasi" class="anatomy-svg"><path d="M80 240 C55 190 72 80 160 42 C250 0 370 40 390 120 C402 166 385 185 430 205 L472 225 L432 246 L395 250 C365 282 280 280 220 266 L130 270Z" fill="#ead8c6" stroke="#8f7865" stroke-width="4"/><path d="M132 220 C155 178 190 150 245 146 C285 142 325 155 365 180 C332 197 300 206 270 210 C220 220 185 240 132 220Z" fill="#d89e91" stroke="#9d6c62" stroke-width="3"/><path d="M175 120 C230 95 300 105 355 145" fill="none" stroke="#a77f68" stroke-width="8" stroke-linecap="round"/><path d="M250 150 Q300 170 360 178" fill="none" stroke="#9b6159" stroke-width="8" stroke-linecap="round"/><path d="M365 185 Q395 190 420 204" fill="none" stroke="#8d5b4e" stroke-width="9" stroke-linecap="round"/><circle cx="${ai===0?270:ai===1?210:ai===2?310:ai===3?420:390}" cy="${ai===0?165:ai===1?125:ai===2?145:ai===3?218:205}" r="13" fill="#d2ad68" stroke="#fff" stroke-width="5"/><path d="M${ai===0?270:ai===1?210:ai===2?310:ai===3?420:390} ${ai===0?165:ai===1?125:ai===2?145:ai===3?218:205} L455 48" stroke="#b38c4b" stroke-width="2" stroke-dasharray="5 5"/><text x="452" y="34" text-anchor="end" fill="#6c5636" font-size="15">${esc(ar.n)}</text></svg><div class="anatomy-legend"><span>● Kawasan rujukan</span><span>Rajah skematik, bukan atlas klinikal</span></div></div>
+ <div class="card" style="margin-top:12px;text-align:center"><div class="mk-big">${esc(l.c)}</div><h3>${esc(l.n)}</h3>
+ ${LETTER_AUDIO[l.c]?`<button class="action" onclick="playLetter('${esc(l.c)}')">▶ Audio sebutan guru</button>`:`<span class="audio-pending">Audio huruf khusus belum dimuat naik</span>`}</div>
+ <div class="card"><h3>Makhraj</h3><p class="sub"><b>${esc(ar.n)}</b><br>${esc(l.p)}</p><h3>Petua sebutan</h3><p class="sub">${esc(l.t)}</p></div>
+ <h3 class="sec-h">Contoh bacaan dan audio</h3>`+exBlock(l.e,0,'mkv');
+ fillVerse('mkv-0',l.e.s,l.e.a);
+ window.scrollTo(0,0);
+}
+const letterAudio=new Audio();
+function playLetter(c){
+ const u=LETTER_AUDIO[c];if(!u)return;
+ try{letterAudio.src=u;letterAudio.play().catch(()=>toast('Audio huruf tidak dapat dimainkan.'));}catch(e){}
+}
+
+/* ===== Hafazan (gaya uji hafalan, tanpa AI) ===== */
+const HAF_LEVELS=['Baru','Lemah','Sederhana','Baik','Kuat','Mantap'];
+const HAF_DAYS=[1,2,4,7,14,30];
+let hafItems=readStore('ql5_haf',[]);
+let hafLog=readStore('ql5_haflog',{});
+let hafGoal=readStore('ql5_hafgoal',5);
+let hafTest=null;const hafCache={};
+const saveHaf=()=>{writeStore('ql5_haf',hafItems);writeStore('ql5_haflog',hafLog);writeStore('ql5_hafgoal',hafGoal);};
+const hafLabel=h=>surahMs(h.s)+' '+h.a1+(h.a2>h.a1?'–'+h.a2:'');
+const isDue=h=>!h.last||h.next<=Date.now();
+function dueText(h){
+ if(!h.last)return 'Belum diuji';
+ if(isDue(h)){const late=Math.round((sod()-h.next)/86400000);return late>0?'Lewat '+late+' hari':'Murajaah hari ini';}
+ const n=Math.round((h.next-sod())/86400000);
+ return n<=1?'Murajaah esok':'Murajaah dalam '+n+' hari';
+}
+function hafCard(h){
+ const weak=Object.entries(h.weak||{}).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]).join(', ');
+ return `<div class="haf-card"><div class="haf-top"><div><b>${esc(hafLabel(h))}</b><small>${HAF_LEVELS[h.level||0]} • ${esc(dueText(h))}</small>${weak?`<small>Ayat lemah: ${esc(weak)}</small>`:''}</div><button class="coll-del" onclick="delHaf('${h.id}')">✕</button></div>
+ <div class="haf-bar"><i style="width:${((h.level||0)/5)*100}%"></i></div>
+ <button class="action" onclick="openHafSession('${h.id}','listen')">🎧 Dengar</button><button class="action" onclick="openHafSession('${h.id}','test')">🧠 Uji hafalan</button></div>`;
+}
+function renderHafHome(){
+ const today=hafLog[dayStr()]||{ayat:0,sessions:0};
+ const pct=Math.min(100,Math.round(today.ayat/hafGoal*100));
+ const sl={};for(const k in hafLog)sl[k]=hafLog[k].sessions;
+ $('hafGoalCard').innerHTML=`<h3>🎯 Sasaran hari ini</h3>
+ <div style="display:flex;justify-content:space-between;font-size:12px"><span class="sub">Ayat diuji hari ini</span><strong>${today.ayat} / ${hafGoal}</strong></div>
+ <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+ <div class="sub">🔥 ${streakOf(sl)} hari berturut-turut • Sasaran harian<select class="mini-sel" onchange="setHafGoal(+this.value)">${optsHtml([3,5,10,20,30,50],hafGoal,x=>x+' ayat')}</select></div>`;
+ const due=hafItems.filter(isDue),rest=hafItems.filter(h=>!isDue(h));
+ $('hafDue').innerHTML=due.length?`<h3 class="sec-h">⏰ Perlu murajaah (${due.length})</h3>`+due.map(hafCard).join(''):'';
+ $('hafItems').innerHTML=hafItems.length?(rest.length?`<h3 class="sec-h">Hafazan lain (${rest.length})</h3>`+rest.map(hafCard).join(''):''):'<div class="empty">Belum ada hafazan.<br>Tekan <b>Tambah hafazan</b>, pilih surah dan julat ayat. Kemudian guna <b>Uji hafalan</b> untuk menyemak tanpa melihat teks.</div>';
+}
+function renderHafazan(){renderHafHome();renderLegacyHaf();}
+function setHafGoal(n){hafGoal=n;saveHaf();renderHafHome();}
+function openAddHaf(){
+ openSheet(`<h3>➕ Tambah hafazan</h3>
+ <label class="lbl">Surah</label><select id="hS" onchange="hafAddSync()">${surahOptions(currentSurah)}</select>
+ <label class="lbl">Dari ayat dan hingga ayat</label>
+ <div class="range-row"><input id="hA1" type="number" min="1" value="1"><input id="hA2" type="number" min="1" value="${Math.min(5,AYAH_COUNTS[currentSurah-1])}"></div>
+ <div class="sub" id="hMax"></div>
+ <button class="action" onclick="saveHafAdd()">Simpan</button>`);
+ hafAddSync();
+}
+function hafAddSync(){
+ const s=+$('hS').value;
+ $('hMax').textContent='Surah ini mempunyai '+AYAH_COUNTS[s-1]+' ayat.';
+}
+function saveHafAdd(){
+ const s=+$('hS').value,a1=parseInt($('hA1').value),a2=parseInt($('hA2').value);
+ if(!validVerse(s,a1)||!validVerse(s,a2)||a2<a1){toast('Julat ayat tidak sah.');return;}
+ if(a2-a1>=100){toast('Pilih julat tidak lebih 100 ayat.');return;}
+ hafItems.push({id:'h'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36),s,a1,a2,created:Date.now(),level:0,next:0,last:0,weak:{}});
+ saveHaf();closeSheet();renderHafHome();toast('Hafazan ditambah');
+}
+function delHaf(id){
+ if(!confirm('Padam hafazan ini?'))return;
+ hafItems=hafItems.filter(h=>h.id!==id);saveHaf();renderHafHome();
+}
+async function getHafText(s){
+ const key=s+'|'+S.trEd;
+ if(hafCache[key])return hafCache[key];
+ const j=await jget(`${CLOUD}/surah/${s}/editions/quran-uthmani,${S.trEd}`);
+ if(j.code!==200)throw new Error('API');
+ const ar=j.data[0].ayahs,tr=j.data[1].ayahs;
+ const out=ar.map((a,i)=>{let t=a.text;if(a.numberInSurah===1&&s!==1&&s!==9)t=stripBasmalah(t);return{a:a.numberInSurah,g:a.number,ar:t,tr:(tr[i]&&tr[i].text)||''};});
+ hafCache[key]=out;return out;
+}
+async function openHafSession(id,mode){
+ const h=hafItems.find(x=>x.id===id);if(!h)return;
+ hafTest={id,mode,level:'all',ayahs:[],run:null};
+ $('hafHome').style.display='none';$('hafSession').style.display='block';
+ window.scrollTo(0,0);
+ $('hafSession').innerHTML='<div class="empty">Memuatkan ayat...</div>';
+ try{
+  const d=await getHafText(h.s);
+  if(!hafTest||hafTest.id!==id)return;
+  hafTest.ayahs=d.filter(x=>x.a>=h.a1&&x.a<=h.a2);
+  renderHafSession();
+ }catch(e){
+  $('hafSession').innerHTML='<button class="back" onclick="closeHafSession()">← Hafazan</button><div class="notice">Ayat tidak dapat dimuatkan. Semak sambungan internet dan cuba semula.</div>';
+ }
+}
+function closeHafSession(){
+ hafTest=null;if(Q.on)stopAudio();
+ $('hafSession').style.display='none';$('hafHome').style.display='block';
+ renderHafazan();window.scrollTo(0,0);
+}
+function setHafMode(m){hafTest.mode=m;renderHafSession();}
+function setHafLevel(l){if(hafTest&&!hafTest.run){hafTest.level=l;renderHafSession();}}
+function renderHafSession(){
+ const t=hafTest,h=t&&hafItems.find(x=>x.id===t.id);if(!h)return;
+ $('hafSession').innerHTML=`<button class="back" onclick="closeHafSession()">← Hafazan</button>
+ <h2 style="margin-top:12px">${esc(hafLabel(h))}</h2>
+ <div class="seg"><button class="${t.mode==='listen'?'on':''}" onclick="setHafMode('listen')">🎧 Dengar</button><button class="${t.mode==='test'?'on':''}" onclick="setHafMode('test')">🧠 Uji hafalan</button></div>`+(t.mode==='listen'?hafListenHtml():hafTestHtml(h));
+ if(Q.on&&playingG)paintPlaying(playingG);
+}
+function hafListenHtml(){
+ const t=hafTest;
+ return `<div class="card"><h3>Dengar dan ulang</h3>
+ <label class="lbl">Qari</label><select onchange="setAudio('reciter',this.value)">${RECITERS.map(r=>`<option value="${r[0]}"${AU.reciter===r[0]?' selected':''}>${esc(r[1])}</option>`).join('')}</select>
+ <div class="range-row"><div style="flex:1"><label class="lbl">Ulang ayat</label><select onchange="setAudio('eachRep',+this.value)">${optsHtml([1,2,3,5,10],AU.eachRep,x=>x+'×')}</select></div><div style="flex:1"><label class="lbl">Ulang julat</label><select onchange="setAudio('rangeRep',+this.value)">${optsHtml([1,2,3,5,10,0],AU.rangeRep,x=>x===0?'Tanpa had':x+'×')}</select></div></div>
+ <button class="action" onclick="playHaf()">▶ Mainkan julat</button></div>
+ <div class="haf-text">${t.ayahs.map(x=>`<div class="hv" data-g="${x.g}"><div class="ayah-ar">${esc(x.ar)} <span class="aend">${toAr(x.a)}</span></div><div class="ayah-ms">${esc(x.tr)}</div></div>`).join('')}</div>`;
+}
+function playHaf(){startQueue(hafTest.ayahs.map(x=>x.g),0);}
+function playHafAyah(i){startQueue([hafTest.ayahs[i].g],0);}
+const firstLetter=w=>(String(w).match(/^[ء-يٱ][ً-ٰٟۖ-ۭـ]*/)||[String(w).charAt(0)])[0];
+function hafWord(i,j){
+ const t=hafTest,w=t.words[i][j];
+ if(!t.hidden[i][j])return `<span id="hw-${i}-${j}" class="hw-s${t.peeked[i][j]?' pk':''}">${esc(w)}</span>`;
+ const hint=t.level==='first'?esc(firstLetter(w))+'…':'●●●';
+ return `<span id="hw-${i}-${j}" class="hw" onclick="hafPeek(${i},${j})">${hint}</span>`;
+}
+function hafTestHtml(){
+ const t=hafTest;
+ if(!t.run){
+  const lv=(v,l)=>`<button class="${t.level===v?'on':''}" onclick="setHafLevel('${v}')">${l}</button>`;
+  return `<div class="card"><h3>Uji hafalan tanpa melihat teks</h3>
+  <p class="sub">Baca dari ingatan. Ketik perkataan yang disorok hanya apabila anda terlupa; ia dikira satu kesilapan dan ditandakan oren. Butang ▶ memainkan ayat itu.</p>
+  <label class="lbl">Tahap</label>
+  <div class="seg" style="margin-top:4px">${lv('all','Sorok semua')}${lv('first','Huruf pertama')}${lv('half','Separuh')}</div>
+  <button class="primary" onclick="startHafTest()">Mula uji</button></div>`;
+ }
+ const r=t.run;
+ if(r.done)return hafResultHtml();
+ return `<div class="card"><div style="display:flex;justify-content:space-between;font-size:12px"><span class="sub">Perkataan dibuka</span><strong id="hafPeekCount">${r.peeks} / ${r.total}</strong></div></div>
+ <div class="haf-text">${t.ayahs.map((x,i)=>`<div class="hv" data-g="${x.g}"><div class="ayah-ar">${t.words[i].map((w,j)=>hafWord(i,j)).join(' ')} <span class="aend">${toAr(x.a)}</span></div><div class="haf-acts"><button class="secondary" onclick="hafRevealAyah(${i})">Dedah ayat</button><button class="secondary" onclick="playHafAyah(${i})">▶ Dengar</button></div></div>`).join('')}</div>
+ <button class="primary" onclick="finishHafTest()">Selesai uji</button> <button class="secondary" onclick="startHafTest()">Ulang dari awal</button>`;
+}
+function startHafTest(){
+ const t=hafTest;
+ t.words=t.ayahs.map(x=>x.ar.split(/\s+/).filter(Boolean));
+ t.hidden=t.words.map(ws=>ws.map((w,j)=>t.level==='half'?(ws.length===1||j%2===1):true));
+ t.peeked=t.words.map(ws=>ws.map(()=>false));
+ let total=0;t.hidden.forEach(r=>r.forEach(v=>{if(v)total++;}));
+ t.run={peeks:0,total,weak:{},done:false};
+ renderHafSession();
+}
+function hafPeek(i,j){
+ const t=hafTest;if(!t||!t.run||t.run.done||!t.hidden[i][j])return;
+ t.hidden[i][j]=false;t.peeked[i][j]=true;
+ t.run.peeks++;const a=t.ayahs[i].a;t.run.weak[a]=(t.run.weak[a]||0)+1;
+ const el=$('hw-'+i+'-'+j);if(el)el.outerHTML=hafWord(i,j);
+ const pc=$('hafPeekCount');if(pc)pc.textContent=t.run.peeks+' / '+t.run.total;
+}
+function hafRevealAyah(i){
+ const t=hafTest;if(!t||!t.run)return;
+ t.words[i].forEach((w,j)=>hafPeek(i,j));
+}
+function finishHafTest(){hafTest.run.done=true;renderHafSession();}
+function hafResultHtml(){
+ const r=hafTest.run;
+ const acc=r.total?Math.max(0,Math.round(100*(1-r.peeks/r.total))):100;
+ const sug=acc>=90?'good':acc>=60?'ok':'bad';
+ const weak=Object.entries(r.weak).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>'ayat '+x[0]+' ('+x[1]+'×)').join(', ');
+ const btn=(k,l)=>`<button class="${sug===k?'primary':'secondary'}" onclick="rateHaf('${k}')">${l}</button>`;
+ return `<div class="card" style="text-align:center"><div style="font-size:42px;font-weight:800;color:var(--accent)">${acc}%</div>
+ <div class="sub">${r.peeks} perkataan dibuka daripada ${r.total} yang disorok.</div>
+ ${weak?`<div class="sub">Perlu diulang: ${esc(weak)}</div>`:'<div class="sub">Tiada kesilapan. Alhamdulillah!</div>'}</div>
+ <div class="card"><h3>Bagaimana hafalan anda?</h3><p class="sub">Penilaian anda menentukan bila murajaah seterusnya. Cadangan ditonjolkan.</p>
+ <div class="haf-rate">${btn('good','😊 Lancar')}${btn('ok','😐 Ragu-ragu')}${btn('bad','😟 Banyak lupa')}</div></div>`;
+}
+function rateHaf(r){
+ const t=hafTest,h=t&&hafItems.find(x=>x.id===t.id);if(!h||!t.run)return;
+ let lv=h.level||0;
+ if(r==='good')lv=Math.min(5,lv+1);else if(r==='bad')lv=0;
+ h.level=lv;h.last=Date.now();
+ const days=r==='bad'?1:r==='ok'?Math.max(1,Math.floor(HAF_DAYS[lv]/2)):HAF_DAYS[lv];
+ h.next=addDays(Date.now(),days);
+ h.weak=h.weak||{};
+ for(const a in t.run.weak)h.weak[a]=(h.weak[a]||0)+t.run.weak[a];
+ const d=dayStr();hafLog[d]=hafLog[d]||{ayat:0,sessions:0};
+ hafLog[d].ayat+=t.ayahs.length;hafLog[d].sessions++;
+ saveHaf();
+ toast('Disimpan. Murajaah seterusnya '+(days===1?'esok':'dalam '+days+' hari')+'.');
+ closeHafSession();
+}
+
+/* ===== Mula ===== */
+function init(){
+ applyTheme();
+ const today=$('todayLabel');if(today)today.textContent=new Intl.DateTimeFormat('ms-MY',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+ const ri=$('resumeInfo');if(ri)ri.textContent='Halaman '+lastPage+' • Sambung bacaan anda';
+ const hp=$('homeProgressPct');if(hp)hp.textContent=Math.round((Object.keys(pagesRead||{}).length/604)*100)+'%';
+ $('headerAvatar').textContent=(profile.name||'SA').slice(0,2).toUpperCase();
+ $('continueBtn').textContent=lastPage>1?'Sambung Membaca (halaman '+lastPage+') →':'Mula Membaca →';
+ updateProgress();renderHafazan();renderJuzGrid();renderSurahs();setModeUI();
+ surahsReady=loadSurahs();
+
+ const rc=$('readerContent');
+ rc.addEventListener('click',e=>{
+  if(e.target.closest('button'))return;
+  const el=e.target.closest('[data-key]');
+  if(el)openVerseSheet(el.dataset.key);
+ });
+ let sx=0,sy=0,inPage=false;
+ rc.addEventListener('touchstart',e=>{
+  inPage=!!e.target.closest('.reader-page');
+  sx=e.changedTouches[0].screenX;sy=e.changedTouches[0].screenY;
+ },{passive:true});
+ rc.addEventListener('touchend',e=>{
+  if(!inPage||S.mode!=='page')return;
+  const dx=e.changedTouches[0].screenX-sx,dy=e.changedTouches[0].screenY-sy;
+  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.2){
+   const right=dx>0;
+   const next=S.swipe==='mushaf'?right:!right;
+   changePage(next?1:-1);
+  }
+ },{passive:true});
+ let rz;
+ window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.mode==='page'&&$('reader').classList.contains('active'))fitPage();},150);});
+}
+
+/* QL6 PREMIUM ENHANCEMENT */
+const QL6_YT_PLAYLIST='https://www.youtube.com/playlist?list=PLdpzdtRU1Mxgs9XWLef5coZ4MghUVNMn';
+function ql6YT(q){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(q+' makhraj tajweed pronunciation Quran')}
+function ql6BuildSidebar(){
+ if(document.getElementById('ql6-sidebar'))return;
+ const nav=[['home','⌂','Utama'],['quran','▤','Al-Quran'],['hafazan','♧','Hafazan'],['tajwid','◉','Tajwid'],['makhraj','♧','Makhraj'],['koleksi','▣','Nota Saya'],['profil','◉','Profil']];
+ const el=document.createElement('aside');el.id='ql6-sidebar';el.innerHTML='<div class="ql6-brand"><div class="mark">۞</div><strong>Quran<br>Learning</strong><small>LEARN • READ • MEMORIZE</small></div><nav class="ql6-nav">'+nav.map(x=>`<button data-page="${x[0]}" onclick="openPage('${x[0]}')"><span>${x[1]}</span>${x[2]}</button>`).join('')+'</nav><div class="ql6-side-bottom">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br><br>Belajar • Baca • Hafaz</div>';
+ document.body.appendChild(el);
+}
+function ql6BuildHome(){
+ const h=document.getElementById('home');if(!h)return;
+ h.innerHTML=`<section class="ql6-welcome"><div class="ql6-welcome-copy"><div class="ql6-eyebrow">Assalamualaikum,</div><h2>Dekati al-Quran,<br>setiap hari.</h2><p>Ilmu yang mendamaikan, panduan sepanjang masa.</p><button class="ql6-continue" onclick="continueReading()">Teruskan Pembelajaran <span>→</span></button></div></section>
+ <div class="ql6-overview"><div class="ql6-resume"><div class="book">▤</div><div><small>Teruskan dari sini</small><h3>Al-Quran</h3><p id="ql6-resume-label">Pilih surah untuk mula membaca</p><div class="progress-track" style="width:min(420px,45vw)"><div class="progress-fill" id="progressBar"></div></div><small id="progressText">0 ayat selesai</small></div><button onclick="continueReading()">Sambung →</button></div>
+ <div class="ql6-score"><div><small>Perjalanan anda</small><h3>Prestasi Anda</h3><strong id="ql6-percent">0%</strong><p>Kemajuan bacaan ditanda</p></div><div style="font-size:40px;color:#b49a68">▂▅▆▇</div></div></div>
+ <div class="ql6-section-title"><h3>Pusat Pembelajaran</h3><span style="font-size:12px;color:#777">Pilih modul untuk bermula →</span></div>
+ <div class="ql6-grid">${[['hafazan','▤','Hafazan','Rakaman, latihan dan murajaah bacaan anda.'],['tajwid','◖','Tajwid','Fahami hukum bacaan dengan contoh dan audio.'],['makhraj','◉','Makhraj','Kenali tempat keluar huruf satu demi satu.'],['koleksi','▣','Nota & Penanda','Simpan ayat kegemaran dan nota anda.'],['quran','۞','Al-Quran','Baca 114 surah dan 30 juzuk.'],['profil','◉','Profil','Tetapan dan rekod pembelajaran.']].map(x=>`<button class="ql6-module" onclick="openPage('${x[0]}')"><span class="ico">${x[1]}</span><strong>${x[2]}</strong><small>${x[3]}</small></button>`).join('')}</div>
+ <div class="ql6-daily">✦ Teruskan sedikit demi sedikit. Istiqamah lebih utama daripada banyak tetapi terhenti.</div>`;
+}
+function ql6UpdateNav(id){document.querySelectorAll('.ql6-nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id||(id==='reader'&&b.dataset.page==='quran')))}
+/* Navigasi diperkuat: satu pintu masuk untuk semua menu/kad. */
+const ql6BaseOpenPage=window.openPage;
+window.openPage=function(id){
+ const target=document.getElementById(id);
+ if(!target){console.warn('Halaman tidak ditemui:',id);return false;}
+ try{ if(typeof ql6BaseOpenPage==='function') ql6BaseOpenPage(id); }catch(err){console.error('Ralat render halaman',id,err);}
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ ql6UpdateNav(id);
+ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id || (id==='reader'&&b.dataset.page==='quran')));
+ window.scrollTo({top:0,behavior:'auto'});
+ return true;
+};
+// Curated YouTube learning sources. Links open original creator videos/search results; nothing is rehosted.
+const QL6_LETTERS=[['ء','Hamzah'],['ا','Alif'],['ب','Ba'],['ت','Ta'],['ث','Tsa'],['ج','Jim'],['ح','Ha'],['خ','Kha'],['د','Dal'],['ذ','Dzal'],['ر','Ra'],['ز','Zai'],['س','Sin'],['ش','Syin'],['ص','Sad'],['ض','Dhad'],['ط','Tho'],['ظ','Zha'],['ع','Ain'],['غ','Ghain'],['ف','Fa'],['ق','Qaf'],['ك','Kaf'],['ل','Lam'],['م','Mim'],['ن','Nun'],['ه','Ha'],['و','Waw'],['ي','Ya']];
+const ql6OriginalMakhraj=window.openMakhraj;
+window.openMakhraj=function(ai,li){ql6OriginalMakhraj(ai,li);const ar=MK_AREAS[ai],l=ar.L[li];const d=document.getElementById('makhrajDetail');if(!d)return;const panel=document.createElement('div');panel.className='ql6-audio-panel';panel.innerHTML=`<h3>Audio sebutan & video pembelajaran</h3><p class="sub">Pilih audio/video daripada pengajar. Untuk sebutan terpencil yang tepat, gunakan rakaman guru yang disemak; pautan YouTube di bawah ialah sumber pembelajaran luar.</p><a class="ql6-audio-link" target="_blank" rel="noopener" href="${ql6YT('huruf '+l.c+' '+l.n+' makhraj sebutan fathah kasrah dhammah')}">▶ Cari audio huruf ${l.c}</a><a class="ql6-audio-link alt" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=gKFilC3gt6Q">▶ Siri 17 Makhraj — pelajaran pengenalan</a><a class="ql6-audio-link alt" target="_blank" rel="noopener" href="${QL6_YT_PLAYLIST}">▤ Playlist makhraj huruf</a><p class="sub" style="margin-top:10px">Latihan: dengar bunyi huruf, sebut dengan barisَ ِ ُ, kemudian talaqqi dengan guru.</p>`;d.appendChild(panel)};
+const ql6OriginalTajwid=window.openTajwid;
+window.openTajwid=function(gi,ii){ql6OriginalTajwid(gi,ii);const it=TAJWID[gi].items[ii];const d=document.getElementById('tajwidDetail');if(!d)return;const panel=document.createElement('div');panel.className='ql6-audio-panel';const sample=it.ex?.[0];const word=sample?.w||it.ar;panel.innerHTML=`<h3>Audio contoh hukum: ${it.n}</h3><p class="sub">Contoh perkataan: <span style="font:28px 'Amiri Quran','Amiri',serif;direction:rtl">${word}</span></p><a class="ql6-audio-link" target="_blank" rel="noopener" href="${ql6YT('tajwid '+it.n+' contoh perkataan '+word+' bacaan')}">▶ Cari audio contoh hukum & perkataan</a><a class="ql6-audio-link alt" target="_blank" rel="noopener" href="${ql6YT('tajwid '+it.n+' Quran recitation examples')}">▶ Video penerangan hukum</a><p class="sub">Audio ayat sedia ada di atas masih boleh dimainkan. Pautan ini membuka hasil YouTube untuk contoh khusus; semak guru sebelum dijadikan bahan pengajaran rasmi.</p>`;d.appendChild(panel)};
+// Add a YouTube source directory and 29-letter picker to the makhraj index.
+const ql6RenderMakhraj=window.renderMakhraj;
+window.renderMakhraj=function(){ql6RenderMakhraj();const list=document.getElementById('makhrajList');if(!list||document.getElementById('ql6-letter-library'))return;const panel=document.createElement('div');panel.id='ql6-letter-library';panel.className='ql6-audio-panel';panel.innerHTML=`<h3>Perpustakaan audio 29 huruf</h3><p class="sub">Pilih huruf untuk mencari sebutan berbaris fathah, kasrah, dhammah dan penerangan makhraj di YouTube.</p><div class="ql6-letter-grid">${QL6_LETTERS.map(x=>`<button onclick="window.open('${ql6YT('Arabic letter '+x[0]+' '+x[1]+' pronunciation fathah kasrah dammah makhraj')}','_blank','noopener,noreferrer')"><b>${x[0]}</b><small>${x[1]}</small></button>`).join('')}</div><a class="ql6-audio-link" target="_blank" rel="noopener" href="${QL6_YT_PLAYLIST}">▶ Buka playlist lengkap sebutan huruf</a></div>`;list.prepend(panel)};
+
+/* Rakaman hafazan tempatan: tidak bergantung pada SDK/CDN pihak ketiga.
+   Memerlukan HTTPS dan kebenaran mikrofon. Rakaman kekal dalam sesi pelayar ini. */
+let ql6Recorder=null, ql6Stream=null, ql6Chunks=[], ql6Recordings=[];
+function ql6AddRecorder(){
+ const home=document.getElementById('hafHome');
+ if(!home || document.getElementById('ql6-rec-card')) return;
+ const card=document.createElement('section');
+ card.id='ql6-rec-card'; card.className='card';
+ card.innerHTML=`<h3>🎙️ Rakaman & semakan hafazan</h3>
+ <p class="sub">Rakam bacaan anda, dengar semula dan nilai bersama mushaf atau guru. Rakaman tidak dihantar ke pelayan.</p>
+ <div class="ql6-rec-controls">
+  <label class="sub">Nama surah / julat ayat<input id="ql6-rec-label" type="text" placeholder="Contoh: Al-Mulk, ayat 1–5"></label>
+  <button id="ql6-rec-start" class="action" type="button" onclick="ql6StartRecording()">Mula rakam</button>
+  <button id="ql6-rec-stop" class="secondary" type="button" disabled onclick="ql6StopRecording()">Hentikan rakaman</button>
+ </div>
+ <p id="ql6-rec-status" class="ql6-rec-status" role="status">Sedia. Gunakan HTTPS dan benarkan akses mikrofon.</p>
+ <div id="ql6-rec-list"></div>
+ <p class="sub">Nota: fungsi ini merakam dan memainkan semula suara. Ia tidak mendakwa mengesahkan hafazan, tajwid atau makhraj secara automatik.</p>`;
+ home.prepend(card); ql6RenderRecordings();
+}
+async function ql6StartRecording(){
+ const status=document.getElementById('ql6-rec-status');
+ try{
+  if(!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) throw new Error('Pelayar ini tidak menyokong rakaman mikrofon. Cuba Safari/Chrome versi terkini melalui HTTPS.');
+  ql6Stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  ql6Chunks=[];
+  const mime=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+  ql6Recorder=new MediaRecorder(ql6Stream,mime?{mimeType:mime}:{});
+  ql6Recorder.ondataavailable=e=>{if(e.data?.size) ql6Chunks.push(e.data)};
+  ql6Recorder.onstop=()=>{
+   const blob=new Blob(ql6Chunks,{type:ql6Recorder.mimeType||'audio/webm'});
+   const url=URL.createObjectURL(blob);
+   ql6Recordings.unshift({label:document.getElementById('ql6-rec-label')?.value.trim()||'Rakaman hafazan',date:new Date().toLocaleString('ms-MY'),url,blob});
+   ql6RenderRecordings();
+   ql6Stream?.getTracks().forEach(t=>t.stop()); ql6Stream=null;
+   status.textContent='Rakaman selesai. Anda boleh dengar semula di bawah.';
+  };
+  ql6Recorder.start();
+  document.getElementById('ql6-rec-start').disabled=true;
+  document.getElementById('ql6-rec-stop').disabled=false;
+  status.textContent='Sedang merakam… Baca dengan jelas.';
+ }catch(e){status.textContent='Tidak dapat merakam: '+e.message;}
+}
+function ql6StopRecording(){
+ if(ql6Recorder && ql6Recorder.state!=='inactive') ql6Recorder.stop();
+ document.getElementById('ql6-rec-start').disabled=false;
+ document.getElementById('ql6-rec-stop').disabled=true;
+}
+function ql6RenderRecordings(){
+ const list=document.getElementById('ql6-rec-list'); if(!list)return;
+ if(!ql6Recordings.length){list.innerHTML='<p class="sub">Belum ada rakaman dalam sesi ini.</p>';return;}
+ list.innerHTML=ql6Recordings.map((r,i)=>`<div class="ql6-recording"><b>${esc(r.label)}</b><small>${esc(r.date)}</small><audio controls preload="none" src="${r.url}"></audio><button class="secondary" type="button" onclick="ql6DeleteRecording(${i})">Padam</button></div>`).join('');
+}
+function ql6DeleteRecording(i){
+ const r=ql6Recordings[i]; if(r)URL.revokeObjectURL(r.url);
+ ql6Recordings.splice(i,1); ql6RenderRecordings();
+}
+const ql6OldRenderHafazan=window.renderHafazan;
+window.renderHafazan=function(){ql6OldRenderHafazan();ql6AddRecorder();};
+function ql6Init(){ql6BuildSidebar();ql6BuildHome();ql6UpdateNav('home');const p=document.getElementById('progressText');if(p&&document.getElementById('ql6-resume-label'))document.getElementById('ql6-resume-label').textContent='Halaman bacaan disambung daripada rekod terakhir';}
+
+/* Navigasi delegated: menu sidebar, kad modul dan bottom-nav */
+document.addEventListener('click',function(ev){
+ const trigger=ev.target.closest('[data-page], .ql6-module');
+ if(!trigger)return;
+ const id=trigger.dataset.page || (trigger.getAttribute('onclick')||'').match(/openPage\(['\"]([^'\"]+)/)?.[1];
+ if(id){ev.preventDefault();window.openPage(id);}
+},true);
+
+/* Mula aplikasi dengan pengendalian ralat supaya satu fungsi gagal tidak mematikan semua navigasi. */
+try{init();}catch(err){console.error('Ralat permulaan aplikasi:',err);}
+try{ql6Init();}catch(err){console.error('Ralat paparan 6.0:',err);}
+
+/* Pastikan fungsi navigasi boleh dicapai oleh onclick HTML pada semua pelayar. */
+window.openPage=window.openPage;
+window.ql6StartRecording=ql6StartRecording;
+window.ql6StopRecording=ql6StopRecording;
+window.ql6DeleteRecording=ql6DeleteRecording;
+
+</script>
+</body>
+</html>
